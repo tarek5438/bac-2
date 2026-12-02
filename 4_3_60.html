@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس 4-3: طرق تقييم المواقع الإلكترونية | المنصة التفاعلية الشاملة (شرح + محاكيات + 60 سؤالاً)</title>
+    <style>
+        :root {
+            --primary: #0f4c81; --primary-dark: #092c4c; --primary-light: #2563eb; --primary-soft: #eff6ff;
+            --accent: #f59e0b; --accent-dark: #d97706; --accent-soft: #fffbeb;
+            --bg: #f8fafc; --card-bg: #ffffff; --text-main: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+            --success: #10b981; --success-soft: #dcfce7; --danger: #ef4444; --danger-soft: #fee2e2;
+            --teal: #0d9488; --teal-soft: #ccfbf1; --purple: #8b5cf6; --purple-soft: #ede9fe; --font-scale: 1;
+        }
+        body.dark-mode {
+            --bg: #0b1120; --card-bg: #1e293b; --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #334155;
+            --primary-soft: #1e3a8a; --accent-soft: #451a03; --success-soft: #064e3b; --danger-soft: #450a0a;
+            --teal-soft: #134e4a; --purple-soft: #3b0764;
+        }
+        body.projector-mode { --font-scale: 1.16; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.85; font-size: calc(1rem * var(--font-scale)); padding-bottom: 80px; transition: background-color 0.25s, color 0.25s; }
+        #top-progress-bar { position: fixed; top: 0; right: 0; height: 5px; background: linear-gradient(to left, var(--accent), var(--primary-light), var(--teal), var(--success)); width: 0%; z-index: 3000; }
+        .sticky-toolbar { position: sticky; top: 0; z-index: 1500; background: rgba(15, 30, 54, 0.95); backdrop-filter: blur(10px); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid rgba(245, 158, 11, 0.5); }
+        .toolbar-brand { font-weight: 900; font-size: 1rem; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+        .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .tool-pill { background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.25); padding: 5px 13px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s; }
+        .tool-pill:hover, .tool-pill.active-tool { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+        header { background: linear-gradient(135deg, #07192f 0%, #0f4c81 55%, #0d9488 100%); color: white; padding: 42px 20px 35px; text-align: center; border-bottom: 5px solid var(--accent); }
+        header h1 { font-size: calc(2.05rem * var(--font-scale)); margin-bottom: 10px; font-weight: 900; }
+        header p { font-size: calc(1.04rem * var(--font-scale)); color: #e2e8f0; max-width: 920px; margin: 0 auto 18px; }
+        .header-badges, .nav-shortcuts { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .h-badge { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); padding: 5px 15px; border-radius: 30px; font-size: 0.86rem; font-weight: 700; color: #fde68a; }
+        .shortcut-btn { background: rgba(255, 255, 255, 0.16); color: white; border: 1px solid rgba(255, 255, 255, 0.35); padding: 9px 18px; border-radius: 22px; text-decoration: none; font-size: 0.94rem; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .shortcut-btn:hover { background: white; color: var(--primary); }
+        .shortcut-btn.highlight-hw { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+        .container { max-width: 1140px; margin: 28px auto; padding: 0 20px; }
+        .card { background: var(--card-bg); border-radius: 20px; padding: 28px; margin-bottom: 28px; border: 1px solid var(--border); box-shadow: 0 6px 18px -3px rgba(0, 0, 0, 0.05); }
+        .badge { display: inline-block; background: var(--primary-soft); color: var(--primary-light); padding: 5px 15px; border-radius: 30px; font-weight: 800; font-size: 0.85rem; margin-bottom: 12px; border: 1px solid #93c5fd; }
+        body.dark-mode .badge { color: #93c5fd; }
+        h2 { color: var(--primary-light); font-size: calc(1.5rem * var(--font-scale)); margin-bottom: 14px; font-weight: 900; }
+        h3 { font-size: calc(1.18rem * var(--font-scale)); font-weight: 800; margin-bottom: 8px; }
+        .hook-box { background: var(--accent-soft); border-right: 6px solid var(--accent); padding: 18px; border-radius: 12px; margin: 16px 0; }
+        .hook-box strong { color: var(--accent-dark); display: block; margin-bottom: 5px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0; }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+        @media (max-width: 850px) { .grid-3 { grid-template-columns: 1fr; } }
+        .info-panel { background: var(--card-bg); border: 2px solid var(--border); border-radius: 14px; padding: 18px; }
+        .real-world-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.07) 0%, rgba(37, 99, 235, 0.06) 100%); border: 2px solid rgba(13, 148, 136, 0.35); border-right: 6px solid var(--teal); border-radius: 16px; padding: 18px; margin: 16px 0; }
+        .real-world-title { color: var(--teal); font-weight: 900; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+        .sim-box { background: rgba(37, 99, 235, 0.04); border: 2px solid #93c5fd; border-radius: 16px; padding: 22px; margin: 20px 0; }
+        .sim-controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+        .sim-btn { background: var(--card-bg); color: var(--text-main); border: 2px solid var(--primary-light); padding: 9px 16px; border-radius: 12px; font-weight: 800; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
+        .sim-btn:hover, .sim-btn.active-sim { background: var(--primary-light); color: white; }
+        .sim-output { background: var(--card-bg); border-radius: 12px; padding: 16px; border-right: 6px solid var(--primary-light); margin-top: 12px; font-weight: 700; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; border-radius: 12px; overflow: hidden; }
+        table th, table td { border: 1px solid var(--border); padding: 12px 16px; text-align: right; }
+        table th { background: var(--primary); color: white; font-weight: 800; }
+        .media-stage-card { border: 2px dashed var(--border); border-radius: 16px; padding: 18px; background: var(--card-bg); display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+        .metric-pill { background: var(--bg); border: 2px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+        .metric-pill small { display: block; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+        .metric-pill strong { font-size: 1.05rem; color: var(--primary-light); font-weight: 900; }
+        .slider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 14px 0; background: var(--card-bg); padding: 16px; border-radius: 14px; border: 1px solid var(--border); }
+        .slider-item label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 800; margin-bottom: 6px; color: var(--text-main); }
+        .slider-item input[type="range"] { width: 100%; accent-color: var(--primary-light); cursor: pointer; }
+        .heuristic-stage { border: 2px solid var(--border); border-radius: 16px; padding: 18px; background: var(--card-bg); margin-top: 12px; }
+        .heuristic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 720px) { .heuristic-grid { grid-template-columns: 1fr; } }
+        .ui-demo-card { border: 2px solid var(--border); border-radius: 12px; padding: 16px; background: var(--bg); }
+        .ui-demo-card.bad { border-color: var(--danger); }
+        .ui-demo-card.good { border-color: var(--success); }
+        .mini-btn { padding: 7px 14px; border-radius: 8px; border: none; font-weight: 800; font-size: 0.86rem; cursor: pointer; margin-left: 6px; margin-top: 6px; }
+        .book-activity { border: 2px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; background: var(--card-bg); }
+        .book-activity-header { padding: 14px 18px; background: rgba(15, 76, 129, 0.06); cursor: pointer; display: flex; justify-content: space-between; font-weight: 800; color: var(--primary-light); }
+        .book-activity-body { padding: 18px; border-top: 1px solid var(--border); display: none; }
+        .book-activity.open .book-activity-body { display: block; }
+        .main-mode-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+        @media (max-width: 640px) { .main-mode-switcher { grid-template-columns: 1fr; } }
+        .mode-card-btn { background: var(--card-bg); border: 3px solid var(--border); border-radius: 16px; padding: 18px; cursor: pointer; display: flex; align-items: center; gap: 14px; transition: 0.2s; }
+        .mode-card-btn.active-mode-session { border-color: var(--primary-light); background: var(--primary-soft); }
+        .mode-card-btn.active-mode-homework { border-color: var(--accent); background: var(--accent-soft); }
+        .sub-tabs-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+        .quiz-tabs, .view-toggle-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tab-btn { background: var(--card-bg); border: 2px solid var(--border); color: var(--text-muted); padding: 10px 18px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+        .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .view-btn { background: var(--card-bg); border: 2px solid var(--border); color: var(--text-main); padding: 7px 13px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+        .view-btn.active-view { background: var(--teal); color: white; border-color: var(--teal); }
+        .stats-bar { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+        .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; display: block; }
+        .stat-val { font-size: 1.25rem; font-weight: 900; color: var(--primary-light); }
+        .btn-index { background: var(--primary-soft); color: var(--primary-light); border: 2px solid #93c5fd; padding: 7px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 800; cursor: pointer; }
+        .progress-container { width: 100%; height: 7px; background: var(--border); border-radius: 6px; overflow: hidden; margin-top: 4px; }
+        .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-light), var(--accent)); transition: width 0.3s; }
+        .q-card, .essay-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 18px; }
+        .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+        .q-badge, .essay-source { background: var(--primary-soft); color: var(--primary-light); padding: 4px 12px; border-radius: 20px; font-size: 0.84rem; font-weight: 800; display: inline-block; margin-bottom: 6px; }
+        .q-text-ar, .essay-q-text { font-size: calc(1.14rem * var(--font-scale)); font-weight: 800; margin-bottom: 6px; }
+        .q-text-en, .exp-en { font-size: calc(0.94rem * var(--font-scale)); color: var(--text-muted); direction: ltr; text-align: left; font-family: 'Segoe UI', Tahoma, sans-serif; border-left: 3px solid var(--primary-light); padding-left: 10px; margin-bottom: 12px; }
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .opt-btn { background: var(--bg); border: 2px solid var(--border); padding: 12px 16px; border-radius: 12px; cursor: pointer; text-align: right; width: 100%; transition: 0.2s; }
+        .opt-btn:hover:not(:disabled) { border-color: var(--primary-light); background: var(--primary-soft); }
+        .opt-btn.selected-pending { border-color: var(--primary-light) !important; background: var(--primary-soft) !important; }
+        .opt-btn.correct { background: #dcfce7 !important; border-color: #10b981 !important; color: #065f46 !important; }
+        .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991c1c !important; }
+        .opt-ar { font-weight: 700; color: var(--text-main); }
+        .opt-en { font-size: 0.86rem; color: var(--text-muted); direction: ltr; text-align: left; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        .explanation { margin-top: 14px; padding: 14px; border-radius: 12px; display: none; background: var(--bg); border-right: 5px solid var(--primary-light); }
+        .actions { display: flex; justify-content: space-between; margin-top: 18px; gap: 10px; flex-wrap: wrap; }
+        .btn-nav { background: var(--primary); color: white; border: none; padding: 9px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .btn-nav:disabled { background: #94a3b8; cursor: not-allowed; }
+        .essay-textarea { width: 100%; height: 80px; padding: 10px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: var(--text-main); margin-bottom: 10px; font-size: 0.95rem; }
+        .btn-reveal-answer { background: var(--bg); border: 2px solid var(--border); color: var(--text-main); padding: 7px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; margin-bottom: 6px; }
+        .hint-box { display: none; margin-top: 10px; padding: 10px 14px; background: var(--accent-soft); border-right: 4px solid var(--accent); border-radius: 10px; font-weight: 700; }
+        .model-answer { display: none; margin-top: 12px; padding: 14px; background: #f0fdf4; border-right: 5px solid var(--success); border-radius: 10px; color: #14532d; }
+        body.dark-mode .model-answer { background: #064e3b; color: #ecfdf5; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; justify-content: center; align-items: center; z-index: 2500; padding: 20px; }
+        .modal-content { background: var(--card-bg); color: var(--text-main); border-radius: 20px; width: 100%; max-width: 700px; padding: 24px; max-height: 85vh; overflow-y: auto; }
+        .grid-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(55px, 1fr)); gap: 8px; margin-top: 10px; }
+        .index-pill { background: var(--bg); border: 2px solid var(--border); padding: 8px; border-radius: 10px; font-weight: 800; text-align: center; cursor: pointer; }
+        .index-pill.solved-pending { background: var(--primary-soft); border-color: var(--primary-light); color: var(--primary-light); }
+        .index-pill.solved-correct { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+        .index-pill.solved-wrong { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+        .results-card { background: var(--card-bg); border: 2px solid var(--border); border-radius: 20px; padding: 32px 24px; text-align: center; display: none; }
+        .score-circle { width: 120px; height: 120px; border-radius: 50%; background: var(--primary-soft); border: 5px solid var(--primary-light); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 16px auto; }
+        .score-num { font-size: 2.1rem; font-weight: 900; color: var(--primary-light); }
+        .btn-restart { background: var(--accent); color: #0f172a; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .mistakes-review-box { text-align: right; margin-top: 22px; border-top: 2px solid var(--border); padding-top: 18px; }
+    </style>
+</head>
+<body>
+    <div id="top-progress-bar"></div>
+    <div class="sticky-toolbar">
+        <div class="toolbar-brand"><span>📊</span><span>منصة الدرس 4-3: طرق تقييم المواقع الإلكترونية (60 سؤالاً + محاكيات تفاعلية)</span></div>
+        <div class="toolbar-actions">
+            <a href="#lesson-explanation" class="tool-pill">📖 الشرح والمحاكيات</a>
+            <a href="#book-activities-sec" class="tool-pill">📗 أنشطة الكتاب</a>
+            <button class="tool-pill" onclick="jumpToQuiz('session','mcq')">🎯 سيشن (30 سؤالاً)</button>
+            <button class="tool-pill" onclick="jumpToQuiz('homework','mcq')">🏠 الواجب (30 سؤالاً)</button>
+            <button class="tool-pill" id="projectorBtn" onclick="toggleProjectorMode()">🔍 تكبير الخط</button>
+            <button class="tool-pill" id="darkBtn" onclick="toggleDarkMode()">🌙 الوضع الليلي</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-badges">
+            <span class="h-badge">الصف الثاني الثانوي (بكالوريا مصرية)</span>
+            <span class="h-badge">الوحدة الرابعة: تصميم الويب والوسائط</span>
+            <span class="h-badge">الدرس 4-3 (صفحات الكتاب 81 - 86)</span>
+        </div>
+        <h1>الدرس 4-3: طرق تقييم المواقع الإلكترونية</h1>
+        <p>شرح تفاعلي كامل لمنهج الكتاب المدرسي + محاكي اختيار التقييم النوعي والكمي، مختبر تحليلات الويب التفاعلي (PV ومعدل الارتداد وCVR)، وفاحص التقييم الإرشادي (Heuristic Evaluation) + 60 سؤالاً (30 للسيشن + 30 للواجب ثنائية اللغة)</p>
+        <div class="nav-shortcuts">
+            <a href="#lesson-explanation" class="shortcut-btn">📖 الشرح والمحاكيات التفاعلية</a>
+            <a href="#book-activities-sec" class="shortcut-btn">📗 جميع أسئلة وأنشطة الكتاب محلولة</a>
+            <button class="shortcut-btn" onclick="jumpToQuiz('session','mcq')">👨‍🏫 أسئلة السيشن (15 اختياري + 15 مقالي)</button>
+            <button class="shortcut-btn highlight-hw" onclick="jumpToQuiz('homework','mcq')">📝 أسئلة الواجب (15 اختياري + 15 مقالي)</button>
+        </div>
+    </header>
+
+    <div class="container" id="lesson-explanation">
+        <!-- Card 1: خريطة الدرس والمدخل -->
+        <div class="card">
+            <span class="badge">خريطة الدرس وأهداف التعلم (كتاب ص 81 - 82)</span>
+            <h2>🧭 مدخل الدرس: كيف نعرف أن تصميم الموقع يعمل فعلاً؟</h2>
+            <p>بعد تخطيط الموقع من منظور المستخدم (الدرس 4-2)، نحتاج إلى <strong>أدلة حقيقية</strong> لمعرفة ما إذا كان التصميم يعمل جيداً لمستخدميه. يمكن مراقبة المستخدمين وسؤالهم عن تجربتهم للحصول على <strong>معلومات نوعية</strong>، كما يمكن قياس السلوك والنتائج بالأرقام للحصول على <strong>معلومات كمية</strong>. تساعد الأرقام على وصف <strong>ما يحدث</strong>، وتساعد الطرق النوعية على فهم التجربة و<strong>الأسباب المحتملة</strong>؛ وغالباً يكون الجمع بين أكثر من نوع من الأدلة مع مراجعة الخبراء أكثر فائدة (ص 82).</p>
+            <div class="grid-2">
+                <div class="info-panel" style="border-right: 5px solid var(--primary-light);">
+                    <h3 style="color: var(--primary-light);">🎯 أهداف التعلم الرسمية (ص 81)</h3>
+                    <ul style="margin-right: 18px; font-size: 0.95rem;">
+                        <li><strong>التمييز بين التقييم النوعي والتقييم الكمي</strong>، واختيار الطريقة المناسبة لسؤال تقييم محدد.</li>
+                        <li><strong>تفسير مؤشرات تحليلات الويب</strong> مثل <strong>PV</strong> و<strong>CVR</strong> مع مراعاة حدود كل مؤشر.</li>
+                        <li><strong>استخدام التقييم الإرشادي</strong> لتحديد مشكلة في واجهة المستخدم.</li>
+                        <li><strong>الجمع بين أكثر من نوع من الأدلة</strong> لتبرير توصية بتحسين موقع إلكتروني.</li>
+                    </ul>
+                </div>
+                <div class="info-panel" style="border-right: 5px solid var(--accent);">
+                    <h3 style="color: var(--accent-dark);">⭐ الفكرة الأساسية والمفاهيم الخمسة (ص 82)</h3>
+                    <p style="font-size: 0.94rem; margin-bottom: 8px;">تُقيَّم المواقع الإلكترونية <strong>نوعياً</strong> (<strong>لماذا</strong> — اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) و<strong>كمياً</strong> (<strong>كم</strong> — تحليلات الويب: PV، معدل الارتداد، CVR)؛ والجمع بين الاثنين يعطي أوضح صورة.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <span class="badge" style="margin:0;">التقييم النوعي</span>
+                        <span class="badge" style="margin:0;">التقييم الكمي</span>
+                        <span class="badge" style="margin:0;">تحليلات الويب</span>
+                        <span class="badge" style="margin:0;">PV / معدل الارتداد / CVR</span>
+                        <span class="badge" style="margin:0;">التقييم الإرشادي</span>
+                    </div>
+                </div>
+            </div>
+            <div class="real-world-box">
+                <div class="real-world-title"><span>📌</span><span>القاعدة الذهبية في الخلاصة (ص 83 و 86):</span></div>
+                <p style="font-size: 0.96rem;">
+                <strong>التقييم الكمي (كم؟)</strong> ⬅️ يكشف <strong>ما يحدث</strong> ومقدار الاستخدام بالأرقام (PV، معدل الارتداد، CVR).<br>
+                <strong>التقييم النوعي (لماذا؟)</strong> ⬅️ يكشف <strong>الأسباب</strong> وتجربة المستخدم (اختبار قابلية الاستخدام، المقابلات، التقييم الإرشادي).<br>
+                <strong>اجمع بينهما دائماً لتقييم موقع إلكتروني بوضوح!</strong></p>
+            </div>
+            <div class="hook-box">
+                <strong>❓ السؤال الرئيسي للدرس (ص 82):</strong>
+                كيف يمكن تقييم موقع إلكتروني، ولماذا من المفيد الجمع بين الأرقام وآراء المستخدمين؟
+            </div>
+        </div>
+
+        <!-- Card 2: المحور الأول: التقييم النوعي والكمي -->
+        <div class="card">
+            <span class="badge">المحور الأول (كتاب ص 82)</span>
+            <h2>⚖️ 1. التقييم النوعي والكمي (Qualitative vs. Quantitative Evaluation)</h2>
+            <p>تنقسم طرق تقييم المواقع الإلكترونية عموماً إلى فئتين رئيسيتين: <strong>التقييم النوعي</strong> الذي يركز على الفهم التفصيلي والأسباب، و<strong>التقييم الكمي</strong> الذي يركز على القياس بالأرقام؛ وقد تجمع الدراسة الواحدة بين النوعين (ص 82).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">طريقة التقييم</th>
+                        <th style="width: 34%;">الوصف (الغرض)</th>
+                        <th style="width: 48%;">تقنيات محددة (ص 82)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>التقييم النوعي</strong><br><small>(لماذا؟ / Why)</small></td>
+                        <td>فهم تجربة المستخدم وأسباب السلوك والمشكلات من خلال الملاحظة والمقابلات والأدلة الوصفية.</td>
+                        <td>• <strong>اختبار قابلية الاستخدام:</strong> مراقبة العمليات الفعلية لتحديد النقاط التي يصعب استخدامها.<br>• <strong>المقابلات:</strong> الاستماع إلى آراء المستخدمين المباشرة لفهم احتياجاتهم واستيائهم.<br>• <em>(ويُضاف إليها: التقييم الإرشادي بواسطة الخبراء).</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>التقييم الكمي</strong><br><small>(كم؟ / How much)</small></td>
+                        <td>قياس السلوك والنتائج باستخدام بيانات عددية ومقاييس محددة بوضوح.</td>
+                        <td>• <strong>تحليلات الويب:</strong> تحليل مؤشرات عددية مثل عدد <strong>PV</strong> والوقت المستغرق.<br>• <strong>اختبار A/B:</strong> مقارنة خيارين للتحقق بالأرقام من أيهما يؤدي إلى نتائج أفضل.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="sim-box">
+                <h3 style="color: var(--primary-light);">🧪 محاكي اختيار طريقة التقييم المناسبة لسؤال التقييم (كتاب ص 82 و 84):</h3>
+                <p style="font-size:0.92rem;">اختر سؤال التقييم الذي يواجه فريق الموقع لترى هل هو سؤال <strong>«كم؟» (كمي)</strong> أم <strong>«لماذا؟» (نوعي)</strong> وما التقنية الأنسب:</p>
+                <div class="sim-controls">
+                    <button class="sim-btn active-sim" onclick="selectEvalCase('q_views', this)">📈 1. كم مرة شُوهدت صفحة العروض؟</button>
+                    <button class="sim-btn" onclick="selectEvalCase('q_why_leave', this)">🧐 2. لماذا يتعثر الزوار في نموذج التسجيل؟</button>
+                    <button class="sim-btn" onclick="selectEvalCase('q_ab', this)">🔀 3. أي تصميم لزر الشراء يحقق نقرات أكثر؟</button>
+                    <button class="sim-btn" onclick="selectEvalCase('q_interview', this)">🎤 4. ما انطباعات الزوار وما يزعجهم في الموقع؟</button>
+                </div>
+
+                <div class="media-stage-card">
+                    <div class="metric-pill"><small>نوع السؤال</small><strong id="eQType">كم؟ (قياس بالأرقام)</strong></div>
+                    <div class="metric-pill"><small>فئة التقييم</small><strong id="eCategory">التقييم الكمي (Quantitative)</strong></div>
+                    <div class="metric-pill"><small>التقنية الأنسب</small><strong id="eMethod">تحليلات الويب (Web Analytics)</strong></div>
+                    <div class="metric-pill"><small>حدود الطريقة</small><strong id="eLimit">تصف ما يحدث ولا تفسر السبب وحدها</strong></div>
+                </div>
+                <div class="sim-output" id="evalSimOutput">
+                    📈 <strong>تحليلات الويب (تقييم كمي):</strong> تقيس إجمالي مشاهدات الصفحة (PV) والوقت المستغرق بالأرقام، لكنها لا تخبرك لماذا يغادر الناس الصفحة — لذلك نكملها بطريقة نوعية عند الحاجة!
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: المحور الثاني: المؤشرات الرئيسية في تحليلات الويب -->
+        <div class="card">
+            <span class="badge">المحور الثاني (كتاب ص 83)</span>
+            <h2>📈 2. المؤشرات الرئيسية في تحليلات الويب (Web Analytics)</h2>
+            <p><strong>تحليلات الويب</strong> هي جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج. وهي إحدى أدوات <strong>التقييم الكمي</strong>، وتختلف أسماء المقاييس وطرق حسابها باختلاف الأداة وإعداداتها (ص 83).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">المؤشر</th>
+                        <th style="width: 35%;">المعنى</th>
+                        <th style="width: 45%;">الوصف وحدود المؤشر (ص 83)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PV</strong><br><small>(مشاهدات الصفحة)</small></td>
+                        <td>العدد الإجمالي لمرات مشاهدة الصفحة.</td>
+                        <td>يقيس إجمالي مرات المشاهدة، وقد يشمل مشاهدات متكررة؛ <strong>ولا يساوي عدد الأشخاص الفريدين</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>معدل الارتداد</strong><br><small>(Bounce Rate)</small></td>
+                        <td>مؤشر للتفاعل تختلف طريقة حسابه بين أدوات التحليلات؛ لذا يجب الرجوع إلى تعريف الأداة المستخدمة.</td>
+                        <td>قد يساعد مع مؤشرات أخرى على ملاحظة ضعف التفاعل (مثاله المبسط: نسبة الجلسات التي تنتهي بعد صفحة واحدة)، <strong>لكنه لا يفسر السبب وحده</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>معدل التحويل</strong><br><small>(CVR)</small></td>
+                        <td>نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفاً، مع تحديد المقام وطريقة الحساب.</td>
+                        <td>يساعد على قياس تحقيق هدف محدد، مثل <strong>التسجيل أو الشراء</strong>، بحسب هدف الموقع.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="sim-box">
+                <h3 style="color: var(--primary-light);">🎛️ مختبر تحليلات الويب التفاعلي (حاسبة PV ومعدل الارتداد وCVR + تشخيص نشاط ص 85 و 86):</h3>
+                <p style="font-size:0.92rem;">جرّب الحالات الجاهزة من الكتاب المدرسي أو حرّك المؤشرات بنفسك لترى كيف تتغير النسب وماذا تستنتج منها:</p>
+                <div class="sim-controls">
+                    <button class="sim-btn active-sim" onclick="loadAnalyticsPreset('bookstore', this)">📚 متجر الكتب (ص 85: PV مرتفع وCVR منخفض)</button>
+                    <button class="sim-btn" onclick="loadAnalyticsPreset('highbounce', this)">🚪 صفحة بارتداد مرتفع (تحدي ص 86)</button>
+                    <button class="sim-btn" onclick="loadAnalyticsPreset('healthy', this)">✅ موقع متوازن وناجح</button>
+                </div>
+
+                <div class="slider-grid">
+                    <div class="slider-item">
+                        <label><span>إجمالي المشاهدات (PV):</span><span id="lblPV">1200</span></label>
+                        <input type="range" id="rngPV" min="100" max="2000" step="50" value="1200" oninput="updateAnalyticsLab()">
+                    </div>
+                    <div class="slider-item">
+                        <label><span>عدد الجلسات (Sessions):</span><span id="lblSessions">500</span></label>
+                        <input type="range" id="rngSessions" min="50" max="1000" step="25" value="500" oninput="updateAnalyticsLab()">
+                    </div>
+                    <div class="slider-item">
+                        <label><span>جلسات حققت الهدف (شراء/تسجيل):</span><span id="lblConv">10</span></label>
+                        <input type="range" id="rngConv" min="0" max="500" step="5" value="10" oninput="updateAnalyticsLab()">
+                    </div>
+                    <div class="slider-item">
+                        <label><span>جلسات انتهت بعد صفحة واحدة:</span><span id="lblBounce">180</span></label>
+                        <input type="range" id="rngBounce" min="0" max="500" step="10" value="180" oninput="updateAnalyticsLab()">
+                    </div>
+                </div>
+
+                <div class="media-stage-card">
+                    <div class="metric-pill"><small>مشاهدات الصفحة (PV)</small><strong id="outPV">1200 مشاهدة</strong></div>
+                    <div class="metric-pill"><small>متوسط المشاهدات/جلسة</small><strong id="outAvg">2.4 صفحة</strong></div>
+                    <div class="metric-pill"><small>معدل التحويل (CVR)</small><strong id="outCVR">2.0%</strong></div>
+                    <div class="metric-pill"><small>معدل الارتداد (مبسط)</small><strong id="outBounce">36.0%</strong></div>
+                </div>
+
+                <div class="sim-output" id="analyticsDiagnosis">
+                    🔍 <strong>تشخيص البيانات:</strong> ارتفاع PV (1200 مشاهدة) مع انخفاض CVR (2.0%) يعني أن الزوار يصلون للمتجر ويتصفحون لكنهم لا يكملون الشراء! الأرقام تشير إلى <em>أين</em> تنظر فقط؛ لذا نحتاج الآن إلى <strong>طريقة نوعية</strong> (اختبار قابلية استخدام أو مقابلة) لمعرفة <em>السبب</em>!
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: المحور الثالث: التقييم الإرشادي -->
+        <div class="card">
+            <span class="badge">المحور الثالث (كتاب ص 83)</span>
+            <h2>🕵️ 3. التقييم الإرشادي (Heuristic Evaluation)</h2>
+            <p><strong>التقييم الإرشادي (Heuristic Evaluation)</strong> هو مراجعة يجريها <strong>خبراء</strong> لواجهة المستخدم (UI) استناداً إلى <strong>قواعد أو مبادئ إرشادية عملية (heuristics)</strong>. وهو شكل من أشكال <strong>التقييم النوعي</strong>، ويُستخدم إلى جانب اختبار قابلية الاستخدام وطرق أخرى لبحث أسباب مشكلات قابلية الاستخدام (ص 83).</p>
+
+            <div class="grid-3">
+                <div class="info-panel" style="border-top: 4px solid var(--primary-light);">
+                    <h3 style="color: var(--primary-light);">1️⃣ الاتساق (Consistency)</h3>
+                    <p style="font-size: 0.92rem;">التحقق مما إذا كان <strong>التصميم والعمليات موحدة</strong> عبر الموقع كله (مثل توحيد مكان وألوان الأزرار والمصطلحات في جميع الصفحات).</p>
+                </div>
+                <div class="info-panel" style="border-top: 4px solid var(--teal);">
+                    <h3 style="color: var(--teal);">2️⃣ منع الأخطاء (Error Prevention)</h3>
+                    <p style="font-size: 0.92rem;">التحقق مما إذا كان التصميم <strong>يجعل من الصعب على المستخدمين ارتكاب الأخطاء</strong> (مثل رسالة تأكيد قبل الحذف أو توضيح تنسيق الإدخال المطلوب).</p>
+                </div>
+                <div class="info-panel" style="border-top: 4px solid var(--purple);">
+                    <h3 style="color: var(--purple);">3️⃣ وضوح حالة النظام (System Status)</h3>
+                    <p style="font-size: 0.92rem;">التحقق مما إذا كانت <strong>حالة النظام موضحة بوضوح</strong> للمستخدمين، مثل <strong>مؤشرات المعالجة</strong> و<strong>رسائل أخطاء الإدخال</strong> المحددة.</p>
+                </div>
+            </div>
+
+            <div class="sim-box">
+                <h3 style="color: var(--primary-light);">🛠️ فاحص التقييم الإرشادي التفاعلي (جرّب الفرق بين الواجهة المعيبة والمحسّنة — ص 83):</h3>
+                <div class="sim-controls">
+                    <button class="sim-btn active-sim" onclick="selectHeuristic('consistency', this)">1️⃣ الاتساق (Consistency)</button>
+                    <button class="sim-btn" onclick="selectHeuristic('error_prev', this)">2️⃣ منع الأخطاء (Error Prevention)</button>
+                    <button class="sim-btn" onclick="selectHeuristic('status', this)">3️⃣ وضوح حالة النظام (System Status)</button>
+                </div>
+
+                <div class="heuristic-stage">
+                    <div class="heuristic-grid">
+                        <div class="ui-demo-card bad">
+                            <div style="color:var(--danger); font-weight:900; margin-bottom:8px;">❌ واجهة بها مشكلة إرشادية</div>
+                            <div id="hBadDemo">
+                                <p style="font-size:0.9rem; margin-bottom:8px;">في الصفحة الأولى: زر الحفظ أخضر على اليمين.<br>في الصفحة الثانية: زر «إتمام» أزرق على اليسار، وزر «إلغاء» أخضر على اليمين!</p>
+                                <button class="mini-btn" style="background:#ef4444; color:white;" onclick="hFeedback('bad','تشتت المستخدم لأن موضع ولون الأزرار يتغير من صفحة لأخرى!')">إلغاء (أخضر؟)</button>
+                                <button class="mini-btn" style="background:#94a3b8; color:white;" onclick="hFeedback('bad','المصطلحات غير موحدة: حفظ أم إتمام أم إرسال؟')">إتمام</button>
+                            </div>
+                        </div>
+                        <div class="ui-demo-card good">
+                            <div style="color:var(--success); font-weight:900; margin-bottom:8px;">✅ واجهة مطابقة للقاعدة الإرشادية</div>
+                            <div id="hGoodDemo">
+                                <p style="font-size:0.9rem; margin-bottom:8px;">في جميع صفحات الموقع: زر الإجراء الأساسي «حفظ» ثابت بنفس اللون والموضع والتسمية.</p>
+                                <button class="mini-btn" style="background:var(--primary-light); color:white;" onclick="hFeedback('good','ممتاز! الاتساق يجعل المستخدم يتنقل بثقة وسرعة دون إعادة تعلم الواجهة.')">حفظ التغييرات</button>
+                                <button class="mini-btn" style="background:var(--border); color:var(--text-main);" onclick="hFeedback('good','الزر الثانوي موحد الشكل في كل الصفحات.')">إلغاء</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sim-output" id="heuristicSimOutput">
+                    🕵️ <strong>قاعدة الاتساق (ص 83):</strong> يفحص الخبير ما إذا كان التصميم والعمليات موحدة عبر الموقع؛ فالتغيير العشوائي في أماكن وألوان الأزرار يربك المستخدم ويزيد الأخطاء.
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: دليل المعلم وأنشطة الكتاب محلولة -->
+        <div class="card" id="book-activities-sec">
+            <span class="badge">دليل المعلم والطالب الشامل (كتاب ص 81 - 86)</span>
+            <h2>📗 جميع أسئلة وأنشطة وتمارين الكتاب المدرسي محلولة بالتفصيل</h2>
+
+            <div class="book-activity open">
+                <div class="book-activity-header" onclick="this.parentElement.classList.toggle('open')">
+                    <span>💡 1. أنشطة «توقّف وفكّر» (ص 83، 84، 85) + «المثال المحلول» (ص 84)</span><span>▼</span>
+                </div>
+                <div class="book-activity-body">
+                    <p><strong>توقّف وفكّر (ص 83):</strong> هل يخبرك عدّ الزيارات لماذا يغادر الناس الصفحة؟ أي طريقة تخبرك بذلك؟<br>
+                    ⬅️ <strong>الإجابة:</strong> <strong>لا</strong>؛ عدّ الزيارات (PV) مؤشر كمي يخبرك فقط بعدد مرات المشاهدة ولا يفسر سبب المغادرة. الذي يخبرك بالسبب هو <strong>التقييم النوعي</strong> (مثل اختبار قابلية الاستخدام، أو المقابلات، أو التقييم الإرشادي).</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>توقّف وفكّر (ص 84):</strong> طابق السؤال بالطريقة: «كم؟» مقابل «لماذا؟»<br>
+                    ⬅️ <strong>الإجابة:</strong> <strong>«كم؟»</strong> ⬅️ <strong>التقييم الكمي</strong> (تحليلات الويب: PV، معدل الارتداد، CVR، واختبار A/B). | <strong>«لماذا؟»</strong> ⬅️ <strong>التقييم النوعي</strong> (اختبار قابلية الاستخدام، المقابلات، التقييم الإرشادي).</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>توقّف وفكّر (ص 85):</strong> أي من الأربعة في تدرّب 2-(1) يعتمد على الأرقام، وأيها يعتمد على كلمات الناس؟<br>
+                    ⬅️ <strong>الإجابة:</strong> تعتمد على <strong>الأرقام (كمي)</strong>: <strong>تحليلات الويب</strong> و<strong>اختبار A/B</strong>. | تعتمد على <strong>كلمات وملاحظة الناس (نوعي)</strong>: <strong>اختبار قابلية الاستخدام</strong> و<strong>المقابلات</strong>.</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>المثال المحلول (ص 84):</strong><br>
+                    (1) ضع علامة ○ أو ×:<br>
+                    • <strong>أ: ×</strong> (التقييم النوعي يراقب آراء المستخدمين وسلوكهم؛ أما استخدام البيانات العددية فهو التقييم الكمي).<br>
+                    • <strong>ب: ○</strong> (تعريف صحيح لـ PV: عدد مرات مشاهدة صفحة ما).<br>
+                    • <strong>جـ: ×</strong> (نسبة المستخدمين الذين حققوا إجراءً مستهدفاً هي معدل التحويل CVR؛ أما معدل الارتداد فيختلف تعريفه بحسب الأداة ومن أمثلته المبسطة نسبة الجلسات التي تنتهي بعد صفحة واحدة).<br>
+                    • <strong>د: ○</strong> (تعريف صحيح للتقييم الإرشادي).<br>
+                    (2) المطابقة (1 - 3):<br>
+                    • 1: عدد مرات مشاهدة صفحة ما ⬅️ <strong>(أ) PV (مشاهدات الصفحة)</strong>.<br>
+                    • 2: نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط ⬅️ <strong>(ب) معدل الارتداد</strong> (كمثال مبسط يختلف تعريفه بحسب الأداة).<br>
+                    • 3: نسبة المستخدمين الذين حققوا إجراءً مستهدفاً ⬅️ <strong>(جـ) معدل التحويل (CVR)</strong>.</p>
+                </div>
+            </div>
+
+            <div class="book-activity">
+                <div class="book-activity-header" onclick="this.parentElement.classList.toggle('open')">
+                    <span>📝 2. سؤال الامتحان [6 درجات] (ص 84) + «تدرّب 1 و 2» (ص 84 - 85)</span><span>▼</span>
+                </div>
+                <div class="book-activity-body">
+                    <p><strong>سؤال على نمط الامتحان [6 درجات] (ص 84):</strong> اشرح لماذا ينبغي لفريق موقع إلكتروني استخدام كل من التقييم النوعي والكمي بدلاً من استخدام أحدهما فقط. (راجع: ما تُظهره الأرقام وما تُظهره آراء المستخدمين):<br>
+                    ⬅️ <strong>الإجابة النموذجية:</strong><br>
+                    1. <strong>التقييم الكمي (الأرقام):</strong> يوضح <strong>ما يحدث ومقدار الاستخدام</strong> (مثل PV ومعدل الارتداد وCVR)، لكنه <strong>لا يفسر السبب</strong> وراء المشكلة وحده.<br>
+                    2. <strong>التقييم النوعي (آراء وملاحظة المستخدمين):</strong> يكشف <strong>الأسباب</strong> وتفاصيل تجربة المستخدم ونقاط الارتباك (عبر اختبار قابلية الاستخدام والمقابلات والتقييم الإرشادي)، لكنه <strong>لا يمثل جميع المستخدمين بالضرورة</strong>.<br>
+                    3. <strong>الجمع بينهما:</strong> يعطي الفريق أوضح صورة ممكنة — الأرقام تحدد أين تقع المشكلة وحجمها، والطرق النوعية تفسر سببها لتوجيه قرار التحسين بدقة.</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>حل تدرّب 1 (ص 84):</strong><br>
+                    1) الطريقة التي تُقيّم نوعياً من خلال مراقبة آراء المستخدمين وسلوكهم: <strong>التقييم النوعي</strong>.<br>
+                    2) الطريقة التي تُقيّم كمياً باستخدام بيانات عددية: <strong>التقييم الكمي</strong>.<br>
+                    3) الاختصار المكوّن من حرفين للمؤشر الذي يُظهر عدد مرات مشاهدة صفحة ما: <strong>PV</strong>.<br>
+                    4) الطريقة التي يحدد فيها الخبراء مشكلات واجهة المستخدم استناداً إلى قواعد عملية: <strong>التقييم الإرشادي</strong>.</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>حل تدرّب 2 (ص 84 - 85):</strong><br>
+                    (1) جميع المصطلحات التي تُعد جزءاً من طرق التقييم الكمي: <strong>(ب) تحليلات الويب</strong> و<strong>(د) اختبار A/B</strong>.<br>
+                    (2) أفضل وصف لمعدل التحويل (CVR): <strong>(جـ) نسبة المستخدمين الذين حققوا إجراءً مستهدفاً (شراء منتج، تسجيل عضوية، إلخ)</strong>.</p>
+                </div>
+            </div>
+
+            <div class="book-activity">
+                <div class="book-activity-header" onclick="this.parentElement.classList.toggle('open')">
+                    <span>⚙️ 3. حل «فكّر كمهندس: ابحث ثم قرر» (متجر كتب إلكتروني - ص 85) + «طبّق ما تعلمته» (ص 85)</span><span>▼</span>
+                </div>
+                <div class="book-activity-body">
+                    <p><strong>حل نشاط «فكّر كمهندس: ابحث ثم قرر» (متجر كتب إلكتروني صغير - ص 85):</strong><br>
+                    1. <strong>تحليل الإشارات (PV مرتفع لكن CVR منخفض):</strong><br>
+                    • يشير ذلك إلى أن عدداً كبيراً من الزوار يفتحون صفحات المتجر لكنهم لا يكملون الشراء؛ غير أن الرقم وحده لا يكشف السبب.<br>
+                    • <strong>بيانات إضافية وطريقة نوعية:</strong> نراجع <strong>معدل الارتداد والوقت المستغرق</strong>، وننفذ <strong>اختبار قابلية استخدام قصيراً أو مقابلات</strong> مع زوار المتجر.<br>
+                    • <strong>صعوبة لا تظهر في PV:</strong> مثل صغر زر «أضف للسلة» على الهاتف، أو غموض خطوات الدفع، أو ظهور رسوم شحن مفاجئة للزائر لأول مرة.<br>
+                    2. <strong>القرار والتوصية:</strong> نوصي بـ ☑️ <strong>استخدام الطرق الكمية والنوعية معاً</strong> (تحليلات الويب لتتبع PV وCVR + اختبار قابلية الاستخدام أو المقابلات لكشف أسباب عدم إتمام الشراء) بدلاً من الاعتماد على رأي صاحب المتجر وحده.</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>حل نشاط «طبّق ما تعلمته» - ضعف التفاعل في موقع مدرسة (ص 85):</strong><br>
+                    • <strong>مقياس كمي لملاحظة المشكلة:</strong> <strong>معدل الارتداد (Bounce Rate)</strong> المرتفع (أو انخفاض <strong>معدل التحويل CVR</strong> في صفحة التسجيل/تحميل الجداول).<br>
+                    • <strong>طريقة نوعية لفهم السبب:</strong> إجراء <strong>اختبار قابلية استخدام</strong> مع مجموعة من الطلاب وأولياء الأمور (أو مقابلات قصيرة وتقييم إرشادي).<br>
+                    • <strong>حل محتمل يحتاج إلى اختبار:</strong> تبسيط قائمة التنقل ووضع روابط الجداول والنتائج بوضوح في أعلى الصفحة ثم إعادة قياس التفاعل.</p>
+                </div>
+            </div>
+
+            <div class="book-activity">
+                <div class="book-activity-header" onclick="this.parentElement.classList.toggle('open')">
+                    <span>🏆 4. إجابة السؤال الرئيسي + حل تمارين نهاية الدرس + «فكّر وتحدَّ نفسك» (ص 85 - 86)</span><span>▼</span>
+                </div>
+                <div class="book-activity-body">
+                    <p><strong>إجابة السؤال الرئيسي (ص 85):</strong> يركز التقييم الكمي على قياس السلوك والنتائج بالأرقام، مثل إجمالي المشاهدات ومعدل التحويل، مع تعريف كل مقياس وطريقة حسابه. ويساعد التقييم النوعي على فهم تجربة المستخدم والأسباب المحتملة من خلال اختبار قابلية الاستخدام والمقابلات. كما يراجع الخبراء الواجهة وفق قواعد إرشادية في التقييم الإرشادي. لا يفسر المؤشر الكمي السبب وحده، ولا تمثل الملاحظة النوعية جميع المستخدمين بالضرورة؛ لذلك قد تجمع الدراسة الواحدة بين الأدلة النوعية والكمية.</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>حل تمارين نهاية الدرس (ص 86):</strong><br>
+                    • <strong>سؤال 2 (إكمال الفقرة 1 - 5):</strong> (1) <strong>نوعياً</strong> | (2) <strong>كمياً</strong> | (3) <strong>PV (مشاهدات الصفحة)</strong> | (4) <strong>معدل الارتداد</strong> | (5) <strong>معدل التحويل (CVR)</strong>.<br>
+                    • <strong>سؤال 3-(1) (تصنيف الطرق إلى أ نوعي / ب كمي):</strong><br>
+                      1) جعل المستخدمين يستكشفون الموقع فعلياً ومراقبة قابلية استخدامه ⬅️ <strong>(أ) التقييم النوعي</strong>.<br>
+                      2) إحصاء عدد مرات الوصول ومشاهدات الصفحة للموقع الإلكتروني ⬅️ <strong>(ب) التقييم الكمي</strong>.<br>
+                      3) إجراء مقابلات مع المستخدمين للاستماع إلى انطباعاتهم وطلبات التحسين ⬅️ <strong>(أ) التقييم النوعي</strong>.<br>
+                    • <strong>سؤال 3-(2) (أفضل وصف للتقييم الإرشادي):</strong> الإجابة الصحيحة هي <strong>(جـ) طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استناداً إلى قواعد عملية</strong>.</p>
+                    <hr style="margin:12px 0; border:0; border-top:1px dashed var(--border);">
+                    <p><strong>فكّر وتحدَّ نفسك + الخلاصة (ص 86):</strong><br>
+                    • <strong>تأمّل:</strong> لو كان بإمكانك رؤية مؤشر واحد فقط، أيهما تختار؟ ⬅️ يعتمد على هدف الموقع، لكن غالباً يُختار <strong>معدل التحويل (CVR)</strong> لأنه يقيس مباشرة هل حقق الموقع هدفه الفعلي (شراء أو تسجيل)، بينما PV وحده قد يرتفع دون فائدة حقيقية.<br>
+                    • <strong>تحدٍّ:</strong> صفحة بمعدل ارتداد مرتفع — اختبار نوعي قصير يكشف السبب ⬅️ نطلب من 5 مستخدمين فتح الصفحة على هواتفهم ومحاولة إيجاد المعلومة المطلوبة بصوت مرتفع (اختبار قابلية استخدام قصير + سؤال مقابلة سريع)، ثم نغيّر أولاً أكبر عائق متكرر (مثل بطء التحميل أو عدم وضوح العنوان أو إخفاء زر التنقل).<br>
+                    • <strong>الخلاصة:</strong> التقييم الكمي (PV، معدل الارتداد، CVR) يُظهر مقدار الاستخدام؛ والتقييم النوعي (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) يُظهر السبب. اجمع بينهما لتقييم موقع ما بوضوح.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6: بنك الأسئلة المتكامل (60 سؤالاً) -->
+        <div id="quiz-section">
+            <div class="card" style="border-top: 5px solid var(--primary-light);">
+                <span class="badge">بنك الأسئلة المتكامل (60 سؤالاً)</span>
+                <h2>🎯 منصة التدريب والامتحانات: 30 سؤالاً للسيشن + 30 سؤالاً للواجب</h2>
+                <div class="main-mode-switcher">
+                    <div class="mode-card-btn active-mode-session" id="modeBtnSession" onclick="switchMode('session')">
+                        <div style="font-size:2.2rem;">👨‍🏫</div>
+                        <div>
+                            <h3 style="color:var(--primary-light);">القسم الأول: أسئلة السيشن (30 سؤالاً)</h3>
+                            <p style="font-size:0.88rem; color:var(--text-muted);">15 سؤال اختيار من متعدد + 15 سؤالاً مقالياً وتحليلياً للشرح والحصة</p>
+                        </div>
+                    </div>
+                    <div class="mode-card-btn" id="modeBtnHomework" onclick="switchMode('homework')">
+                        <div style="font-size:2.2rem;">🏠</div>
+                        <div>
+                            <h3 style="color:var(--accent-dark);">القسم الثاني: أسئلة الواجب (30 سؤالاً)</h3>
+                            <p style="font-size:0.88rem; color:var(--text-muted);">15 سؤال اختيار من متعدد + 15 سؤالاً مقالياً وتطبيقياً للتدريب المنزلي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-tabs-bar">
+                    <div class="quiz-tabs">
+                        <button class="tab-btn active" id="tabMCQ" onclick="switchSubTab('mcq')"><span id="tabMCQLabel">🔘 الاختيار من متعدد (15 - السيشن)</span></button>
+                        <button class="tab-btn" id="tabEssay" onclick="switchSubTab('essay')"><span id="tabEssayLabel">✍️ الأسئلة المقالية (15 - السيشن)</span></button>
+                    </div>
+                    <div class="view-toggle-group" id="mcqViewToggleGroup">
+                        <button class="view-btn active-view" id="viewSingleBtn" onclick="setMcqViewMode('single')">🎯 سؤال بسؤال</button>
+                        <button class="view-btn" id="viewAllBtn" onclick="setMcqViewMode('all')">📋 عرض الـ 15 معاً</button>
+                        <button class="view-btn" id="gradingModeBtn" onclick="toggleGradingMode()">📝 وضع التصحيح: عند الإنهاء</button>
+                    </div>
+                </div>
+
+                <!-- MCQ Container -->
+                <div id="mcqContainer">
+                    <div class="stats-bar">
+                        <div><span class="stat-label">القسم</span><div class="stat-val" id="currentModeBadge" style="font-size:1rem;">👨‍🏫 السيشن</div></div>
+                        <div><span class="stat-label">السؤال</span><div><span class="stat-val" id="qCurrent">1</span> / 15</div></div>
+                        <div><span class="stat-label">أول محاولة 🎯</span><span class="stat-val" id="firstScore">--</span></div>
+                        <div><span class="stat-label">تمت الإجابة</span><div><span class="stat-val" id="score">0</span> / 15</div></div>
+                        <div><span class="stat-label">أعلى نتيجة 🏆</span><span class="stat-val" id="highScore">0</span></div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button class="btn-index" onclick="openIndexModal()">📑 فهرس</button>
+                            <button class="btn-index" style="background:var(--success-soft); border-color:var(--success); color:#065f46;" onclick="submitAndGradeQuiz()">✅ إنهاء وتصحيح الاختبار</button>
+                            <button class="btn-index" style="border-color:var(--danger); color:var(--danger);" onclick="restartCurrentQuiz()">🔄 إعادة</button>
+                        </div>
+                        <div class="progress-container"><div class="progress-bar-fill" id="progressBar"></div></div>
+                    </div>
+
+                    <!-- Single Question Card -->
+                    <div class="q-card" id="quizCard">
+                        <div class="q-header">
+                            <span class="q-badge" id="topicBadge">التقييم النوعي والكمي</span>
+                            <span style="color:var(--text-muted); font-size:0.88rem; font-weight:700;" id="qStatusIndicator">لم يُجب بعد</span>
+                        </div>
+                        <div class="q-text-ar" id="questionTextAr"></div>
+                        <div class="q-text-en" id="questionTextEn"></div>
+                        <div class="options-list" id="optionsContainer"></div>
+                        <div class="explanation" id="explanationText"></div>
+                        <div class="actions">
+                            <button class="btn-nav" id="prevBtn" onclick="prevQuestion()" disabled>➡️ السابق</button>
+                            <button class="btn-nav" id="nextBtn" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+                        </div>
+                    </div>
+
+                    <!-- All 15 MCQ List Container -->
+                    <div id="allMcqListContainer" style="display:none;"></div>
+
+                    <!-- Results Card -->
+                    <div class="results-card" id="resultsCard">
+                        <div style="font-size:3.5rem;">🎉</div>
+                        <h2>تم تصحيح الاختبار! إليك نتيجتك ومراجعة الإجابات</h2>
+                        <div class="score-circle"><div class="score-num" id="finalScore">0</div><span>من 15</span></div>
+                        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                            <button class="btn-restart" onclick="restartCurrentQuiz()">إعادة الاختبار 🔄</button>
+                            <button class="btn-restart" style="background:var(--primary); color:white;" onclick="switchSubTab('essay')">الانتقال للمقالي (15) ✍️</button>
+                        </div>
+                        <div class="mistakes-review-box" id="mistakesReviewBox"></div>
+                    </div>
+                </div>
+
+                <!-- Essay Container -->
+                <div id="essayContainer" style="display:none;">
+                    <div style="background:var(--primary-soft); border-right:5px solid var(--primary-light); padding:14px; border-radius:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <strong style="color:var(--primary-light);" id="essayBannerTitle">📝 الأسئلة المقالية والتحليلية لقسم السيشن (15 سؤالاً):</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn-index" onclick="toggleAllEssays(true)">👁️ إظهار كل الإجابات</button>
+                            <button class="btn-index" onclick="toggleAllEssays(false)">🙈 إخفاء كل الإجابات</button>
+                        </div>
+                    </div>
+                    <div id="essayList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Index Modal -->
+    <div class="modal-overlay" id="indexModal" onclick="if(event.target.id==='indexModal')closeIndexModal()">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3>📑 فهرس أسئلة الاختيار من متعدد (1 - 15)</h3>
+                <button class="btn-index" onclick="closeIndexModal()">✕</button>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">اضغط على أي رقم للانتقال السريع إلى السؤال:</p>
+            <div class="grid-index" id="gridIndexContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("top-progress-bar").style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+        });
+
+        function toggleProjectorMode() {
+            document.body.classList.toggle('projector-mode');
+            document.getElementById('projectorBtn').classList.toggle('active-tool');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            document.getElementById('darkBtn').classList.toggle('active-tool');
+        }
+
+        // Simulator 1: Qualitative vs Quantitative Selector
+        const evalScenarios = {
+            q_views: {
+                qType: 'كم؟ (قياس بالأرقام)',
+                cat: 'التقييم الكمي (Quantitative)',
+                method: 'تحليلات الويب (Web Analytics)',
+                limit: 'تصف ما يحدث ولا تفسر السبب وحدها',
+                out: '📈 <strong>تحليلات الويب (تقييم كمي):</strong> تقيس إجمالي مشاهدات الصفحة (PV) والوقت المستغرق بالأرقام، لكنها لا تخبرك لماذا يغادر الناس الصفحة — لذلك نكملها بطريقة نوعية عند الحاجة!'
+            },
+            q_why_leave: {
+                qType: 'لماذا؟ (فهم الأسباب والتجربة)',
+                cat: 'التقييم النوعي (Qualitative)',
+                method: 'اختبار قابلية الاستخدام (Usability Testing)',
+                limit: 'لا تمثل الملاحظة النوعية جميع المستخدمين بالضرورة',
+                out: '🧐 <strong>اختبار قابلية الاستخدام (تقييم نوعي):</strong> يراقب العمليات الفعلية للمستخدمين أثناء ملء النموذج لتحديد النقاط التي يصعب استخدامها وأسباب التعثر مباشرة.'
+            },
+            q_ab: {
+                qType: 'كم؟ (مقارنة نتائج بالأرقام)',
+                cat: 'التقييم الكمي (Quantitative)',
+                method: 'اختبار A/B (A/B Testing)',
+                limit: 'يقارن النتيجة الرقمية ولا يشرح مشاعر المستخدم',
+                out: '🔀 <strong>اختبار A/B (تقييم كمي):</strong> يقارن خيارين (تصميمين للزر) على المستخدمين للتحقق بالأرقام من أيهما يحقق نقرات أو تحويلات أفضل (ص 82).'
+            },
+            q_interview: {
+                qType: 'لماذا؟ (آراء واحتياجات مباشرة)',
+                cat: 'التقييم النوعي (Qualitative)',
+                method: 'المقابلات (Interviews)',
+                limit: 'تحتاج بيانات كمية لمعرفة حجم المشكلة العام',
+                out: '🎤 <strong>المقابلات (تقييم نوعي):</strong> تتيح الاستماع المباشر إلى آراء المستخدمين وانطباعاتهم لفهم احتياجاتهم ومصادر استيائهم وطلبات التحسين.'
+            }
+        };
+
+        function selectEvalCase(key, btn) {
+            if (btn) {
+                btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active-sim'));
+                btn.classList.add('active-sim');
+            }
+            const d = evalScenarios[key];
+            document.getElementById('eQType').innerText = d.qType;
+            document.getElementById('eCategory').innerText = d.cat;
+            document.getElementById('eMethod').innerText = d.method;
+            document.getElementById('eLimit').innerText = d.limit;
+            document.getElementById('evalSimOutput').innerHTML = d.out;
+        }
+
+        // Simulator 2: Web Analytics Lab (PV, Bounce Rate, CVR)
+        function loadAnalyticsPreset(preset, btn) {
+            if (btn) {
+                btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active-sim'));
+                btn.classList.add('active-sim');
+            }
+            const presets = {
+                bookstore: { pv: 1200, sessions: 500, conv: 10, bounce: 180 },
+                highbounce: { pv: 600, sessions: 500, conv: 5, bounce: 400 },
+                healthy: { pv: 1500, sessions: 500, conv: 75, bounce: 110 }
+            };
+            const p = presets[preset];
+            document.getElementById('rngPV').value = p.pv;
+            document.getElementById('rngSessions').value = p.sessions;
+            document.getElementById('rngConv').value = p.conv;
+            document.getElementById('rngBounce').value = p.bounce;
+            updateAnalyticsLab();
+        }
+
+        function updateAnalyticsLab() {
+            const pv = parseInt(document.getElementById('rngPV').value, 10);
+            const sessions = parseInt(document.getElementById('rngSessions').value, 10);
+            const convRaw = parseInt(document.getElementById('rngConv').value, 10);
+            const bounceRaw = parseInt(document.getElementById('rngBounce').value, 10);
+            const conv = Math.min(convRaw, sessions);
+            const bounce = Math.min(bounceRaw, sessions);
+
+            document.getElementById('lblPV').innerText = pv;
+            document.getElementById('lblSessions').innerText = sessions;
+            document.getElementById('lblConv').innerText = conv;
+            document.getElementById('lblBounce').innerText = bounce;
+
+            const avg = sessions > 0 ? (pv / sessions).toFixed(1) : '0.0';
+            const cvr = sessions > 0 ? ((conv / sessions) * 100).toFixed(1) : '0.0';
+            const bounceRate = sessions > 0 ? ((bounce / sessions) * 100).toFixed(1) : '0.0';
+
+            document.getElementById('outPV').innerText = pv + ' مشاهدة';
+            document.getElementById('outAvg').innerText = avg + ' صفحة';
+            document.getElementById('outCVR').innerText = cvr + '%';
+            document.getElementById('outBounce').innerText = bounceRate + '%';
+
+            let msg = '';
+            if (parseFloat(bounceRate) >= 65) {
+                msg = `🚪 <strong>تحذير ارتفاع معدل الارتداد (${bounceRate}%):</strong> نسبة كبيرة من الجلسات تنتهي بعد صفحة واحدة فقط! لاحظ أن طريقة حساب معدل الارتداد تختلف حسب أداة التحليل، وهو لا يفسر السبب وحده؛ نفّذ <strong>اختباراً نوعياً قصيراً</strong> لمعرفة هل السبب بطء الصفحة أم عدم وضوح المحتوى.`;
+            } else if (pv >= 800 && parseFloat(cvr) < 5) {
+                msg = `🔍 <strong>فجوة في البيانات (نشاط ص 85):</strong> إجمالي المشاهدات PV مرتفع (${pv} مشاهدة، ويشمل مشاهدات متكررة ولا يساوي عدد الأشخاص الفريدين) لكن معدل التحويل CVR منخفض (${cvr}%). الأرقام تكشف أين تنظر فقط؛ استخدم <strong>اختبار قابلية الاستخدام أو المقابلات</strong> لكشف سبب عدم إتمام الإجراء.`;
+            } else {
+                msg = `✅ <strong>أداء متوازن ومبشر:</strong> معدل التحويل CVR جيد (${cvr}%) ومعدل الارتداد منخفض نسبياً (${bounceRate}%). مع ذلك، يُنصح بجمع أدلة نوعية ومراجعة إرشادية لضمان استمرار التحسين ومعالجة أي صعوبة لدى الزوار الجدد.`;
+            }
+            document.getElementById('analyticsDiagnosis').innerHTML = msg;
+        }
+
+        // Simulator 3: Heuristic Evaluation Inspector
+        const heuristicDemos = {
+            consistency: {
+                bad: `<p style="font-size:0.9rem; margin-bottom:8px;">في الصفحة الأولى: زر الحفظ أخضر على اليمين.<br>في الصفحة الثانية: زر «إتمام» أزرق على اليسار، وزر «إلغاء» أخضر على اليمين!</p>
+                      <button class="mini-btn" style="background:#ef4444; color:white;" onclick="hFeedback('bad','تشتت المستخدم لأن موضع ولون الأزرار يتغير من صفحة لأخرى!')">إلغاء (موضع متغير)</button>
+                      <button class="mini-btn" style="background:#94a3b8; color:white;" onclick="hFeedback('bad','المصطلحات غير موحدة: حفظ أم إتمام أم إرسال؟')">إتمام</button>`,
+                good: `<p style="font-size:0.9rem; margin-bottom:8px;">في جميع صفحات الموقع: زر الإجراء الأساسي «حفظ» ثابت بنفس اللون والموضع والتسمية.</p>
+                       <button class="mini-btn" style="background:var(--primary-light); color:white;" onclick="hFeedback('good','ممتاز! الاتساق يجعل المستخدم يتنقل بثقة وسرعة دون إعادة تعلم الواجهة.')">حفظ التغييرات</button>
+                       <button class="mini-btn" style="background:var(--border); color:var(--text-main);" onclick="hFeedback('good','الزر الثانوي موحد الشكل في كل الصفحات.')">إلغاء</button>`,
+                out: '🕵️ <strong>قاعدة الاتساق (ص 83):</strong> يفحص الخبير ما إذا كان التصميم والعمليات موحدة عبر الموقع؛ فالتغيير العشوائي في أماكن وألوان الأزرار يربك المستخدم ويزيد الأخطاء.'
+            },
+            error_prev: {
+                bad: `<p style="font-size:0.9rem; margin-bottom:8px;">زر حذف الحساب بجانب زر الحفظ مباشرة بدون رسالة تأكيد، وحقل التاريخ يقبل أي نص عشوائي!</p>
+                      <button class="mini-btn" style="background:#ef4444; color:white;" onclick="hFeedback('bad','خطأ فادح! تم حذف البيانات فوراً بضغطة غير مقصودة لعدم وجود تأكيد أو وقاية.')">حذف فوري بلا تأكيد</button>`,
+                good: `<p style="font-size:0.9rem; margin-bottom:8px;">توضيح صيغة الإدخال مسبقاً (مثل: يوم/شهر/سنة) + فصل زر الحذف وطلب خطوة تأكيد واضحة.</p>
+                       <button class="mini-btn" style="background:var(--teal); color:white;" onclick="hFeedback('good','رائع! منع الأخطاء يحمي المستخدم بطلب التأكيد والتحقق من الإدخال قبل وقوع الخطأ.')">حذف (مع نافذة تأكيد آمنة)</button>`,
+                out: '🛡️ <strong>قاعدة منع الأخطاء (ص 83):</strong> يفحص الخبير ما إذا كان التصميم يجعل من الصعب على المستخدمين ارتكاب الأخطاء من البداية قبل حدوثها.'
+            },
+            status: {
+                bad: `<p style="font-size:0.9rem; margin-bottom:8px;">عند الضغط على «إرسال الطلب» لا يظهر أي مؤشر تحميل ولا رسالة نجاح أو سبب رفض الإدخال!</p>
+                      <button class="mini-btn" style="background:#64748b; color:white;" onclick="hFeedback('bad','المستخدم في حيرة: هل أُرسل الطلب أم توقف الموقع؟ فيضغط الزر 5 مرات!')">إرسال الطلب (بلا استجابة)</button>`,
+                good: `<p style="font-size:0.9rem; margin-bottom:8px;">يظهر مؤشر «جاري المعالجة...» فوراً، وعند وجود نقص تظهر رسالة خطأ إدخال محددة وواضحة.</p>
+                       <button class="mini-btn" style="background:var(--purple); color:white;" onclick="hFeedback('good','ممتاز! وضوح حالة النظام يطمئن المستخدم عبر مؤشرات المعالجة ورسائل أخطاء الإدخال الواضحة.')">إرسال الطلب (مع مؤشر حالة واضح)</button>`,
+                out: '🔔 <strong>قاعدة وضوح حالة النظام (ص 83):</strong> يفحص الخبير ما إذا كانت حالة النظام موضحة بوضوح للمستخدمين (مثل مؤشرات المعالجة، ورسائل أخطاء الإدخال).'
+            }
+        };
+
+        function selectHeuristic(key, btn) {
+            if (btn) {
+                btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active-sim'));
+                btn.classList.add('active-sim');
+            }
+            const d = heuristicDemos[key];
+            document.getElementById('hBadDemo').innerHTML = d.bad;
+            document.getElementById('hGoodDemo').innerHTML = d.good;
+            document.getElementById('heuristicSimOutput').innerHTML = d.out;
+        }
+
+        function hFeedback(type, msg) {
+            const box = document.getElementById('heuristicSimOutput');
+            box.style.borderRightColor = type === 'good' ? 'var(--success)' : 'var(--danger)';
+            box.innerHTML = (type === 'good' ? '✅ ' : '⚠️ ') + msg;
+        }
+
+        // Quiz Engine Data (60 Questions: 30 Session + 30 Homework, balanced option lengths & randomized keys)
+        const quizData = {
+            session: {
+                mcq: [
+                    {
+                        tag: "التقييم النوعي (ص 82)",
+                        ar_q: "ما الغرض الأساسي من استخدام «التقييم النوعي» عند تقييم موقع إلكتروني؟",
+                        en_q: "What is the primary purpose of using 'Qualitative Evaluation' when evaluating a website?",
+                        options: [
+                            { ar: "تشفير البيانات المرسلة بين متصفح المستخدم وخادم الموقع", en: "Encrypting data transmitted between the user's browser and the web server" },
+                            { ar: "مقارنة سرعة المعالج وسعة الذاكرة في أجهزة المستخدمين", en: "Comparing processor speed and memory capacity across users' devices" },
+                            { ar: "إحصاء العدد الإجمالي لمرات مشاهدة الصفحة وحساب نسب النقر", en: "Counting the total number of page views and calculating click percentages" },
+                            { ar: "فهم تجربة المستخدم وأسباب السلوك والمشكلات عبر الملاحظة والمقابلات", en: "Understanding user experience and reasons behind behavior via observation and interviews" }
+                        ],
+                        correct: 3,
+                        exp_ar: "التقييم النوعي يستخدم الملاحظة والمقابلات والأدلة الوصفية لفهم تجربة المستخدم والأسباب المحتملة للمشكلات (ص 82).",
+                        exp_en: "Qualitative evaluation uses observation, interviews, and descriptive evidence to understand user experience and possible causes (p. 82)."
+                    },
+                    {
+                        tag: "التقييم الكمي (ص 82)",
+                        ar_q: "ما الذي يركز عليه «التقييم الكمي» في تقييم المواقع الإلكترونية؟",
+                        en_q: "What does 'Quantitative Evaluation' focus on when evaluating websites?",
+                        options: [
+                            { ar: "رسم المخطط الهيكلي الأولي للصفحة قبل اختيار الخطوط والصور", en: "Drawing the initial page wireframe before choosing fonts and images" },
+                            { ar: "الاستماع إلى القصص الشخصية للمستخدمين حول ألوان الموقع المفضلة", en: "Listening to users' personal stories about their favorite site colors" },
+                            { ar: "قياس السلوك والنتائج باستخدام بيانات عددية ومقاييس محددة بوضوح", en: "Measuring behavior and outcomes using numerical data and clearly defined metrics" },
+                            { ar: "مراقبة تعبيرات وجه المستخدم أثناء تصفح القوائم الجانبية", en: "Observing the user's facial expressions while browsing side menus" }
+                        ],
+                        correct: 2,
+                        exp_ar: "التقييم الكمي يقيس السلوك والنتائج بالأرقام باستخدام بيانات عددية ومقاييس محددة بوضوح مثل تحليلات الويب واختبار A/B (ص 82).",
+                        exp_en: "Quantitative evaluation measures behavior and outcomes using numerical data and clear metrics such as web analytics and A/B testing (p. 82)."
+                    },
+                    {
+                        tag: "تدرّب 2-(1) - أدوات التقييم الكمي (ص 82 و 84)",
+                        ar_q: "أي زوج من التقنيات التالية يندرج بالكامل ضمن طرق «التقييم الكمي»؟",
+                        en_q: "Which pair of techniques belongs entirely to 'Quantitative Evaluation' methods?",
+                        options: [
+                            { ar: "اختبار قابلية الاستخدام والمقابلات المباشرة مع المستخدمين", en: "Usability testing and direct interviews with users" },
+                            { ar: "التقييم الإرشادي والمقابلات المفتوحة مع زوار الموقع", en: "Heuristic evaluation and open interviews with site visitors" },
+                            { ar: "تحليلات الويب (Web Analytics) واختبار A/B", en: "Web Analytics and A/B testing" },
+                            { ar: "مراقبة سلوك المستخدمين ورسم شخصيات المستخدمين", en: "Observing user behavior and drafting user personas" }
+                        ],
+                        correct: 2,
+                        exp_ar: "في الجدول ص 82 وتدرّب 2-(1) ص 84: تُعد تحليلات الويب واختبار A/B من طرق التقييم الكمي المعتمدة على الأرقام.",
+                        exp_en: "Per p. 82 and Practice 2-(1) p. 84, Web Analytics and A/B testing are quantitative evaluation methods."
+                    },
+                    {
+                        tag: "اختبار قابلية الاستخدام (ص 82)",
+                        ar_q: "كيف تُجرى تقنية «اختبار قابلية الاستخدام» ضمن طرق التقييم النوعي؟",
+                        en_q: "How is 'Usability Testing' conducted as part of qualitative evaluation methods?",
+                        options: [
+                            { ar: "بمراقبة العمليات الفعلية للمستخدمين لتحديد النقاط التي يصعب استخدامها", en: "By observing users' actual actions to identify points that are hard to use" },
+                            { ar: "بفحص أكواد الخادم للتأكد من خلوها من الثغرات الأمنية", en: "By inspecting server code to confirm it is free of security flaws" },
+                            { ar: "بمقارنة نسختين من الإعلان الإلكتروني لحساب نسبة النقرات", en: "By comparing two ad versions to calculate click-through ratios" },
+                            { ar: "بإرسال استبيان رقمي لحساب إجمالي مشاهدات الصفحة شهرياً", en: "By sending a digital survey to compute total monthly page views" }
+                        ],
+                        correct: 0,
+                        exp_ar: "اختبار قابلية الاستخدام هو مراقبة العمليات الفعلية للمستخدمين أثناء استكشاف الموقع لتحديد النقاط التي يصعب استخدامها (ص 82 و 86).",
+                        exp_en: "Usability testing involves observing users' real interactions on the site to pinpoint difficult or confusing areas (p. 82, 86)."
+                    },
+                    {
+                        tag: "مؤشر PV وحدوده (ص 83)",
+                        ar_q: "أي عبارة تصف مؤشر «PV» (مشاهدات الصفحة) وحدوده بدقة وفق الكتاب المدرسي؟",
+                        en_q: "Which statement accurately describes the 'PV' (Page Views) metric and its limitation per the textbook?",
+                        options: [
+                            { ar: "يقيس إجمالي مرات مشاهدة الصفحة، وقد يشمل مشاهدات متكررة ولا يساوي عدد الأشخاص الفريدين", en: "It measures total page views, may include repeat views, and does not equal unique people" },
+                            { ar: "يقيس بدقة عدد الأشخاص الفريدين الذين اشتروا منتجاً من الموقع لأول مرة", en: "It accurately measures unique individuals who bought a product for the first time" },
+                            { ar: "يقيس نسبة الجلسات التي أغلقت المتصفح بعد قراءة صفحة واحدة فقط", en: "It measures the percentage of sessions closed after viewing only one page" },
+                            { ar: "يقيس أسباب استياء المستخدمين من تصميم القائمة الرئيسية وألوان الأزرار", en: "It measures why users feel dissatisfied with menu layouts and button colors" }
+                        ],
+                        correct: 0,
+                        exp_ar: "مؤشر PV يقيس العدد الإجمالي لمرات مشاهدة الصفحة، وقد يشمل مشاهدات متكررة من الشخص نفسه، لذا لا يساوي عدد الأشخاص الفريدين (ص 83).",
+                        exp_en: "PV measures total page views and may include repeated views by the same user, so it does not equal the number of unique individuals (p. 83)."
+                    },
+                    {
+                        tag: "معدل الارتداد Bounce Rate (ص 83)",
+                        ar_q: "ما الاحتياط المهم الذي يجب مراعاته عند تفسير «معدل الارتداد» (Bounce Rate) في تحليلات الويب؟",
+                        en_q: "What important caveat must be considered when interpreting 'Bounce Rate' in web analytics?",
+                        options: [
+                            { ar: "أن طريقة حسابه تختلف بين أدوات التحليلات، ولا يفسر سبب ضعف التفاعل وحده", en: "Its calculation varies across analytics tools, and it cannot explain the cause alone" },
+                            { ar: "أنه يقيس دائماً نسبة العملاء الذين أتمّوا عملية الدفع الإلكتروني بنجاح", en: "It always measures the ratio of customers who completed online payment successfully" },
+                            { ar: "أنه يحدد السبب الدقيق لمغادرة المستخدم دون الحاجة لأي تقييم آخر", en: "It identifies the exact reason a user left without needing any other evaluation" },
+                            { ar: "أنه مقياس نوعي يعتمد بالكامل على مقابلات الخبراء مع زوار الموقع", en: "It is a qualitative metric based entirely on expert interviews with site visitors" }
+                        ],
+                        correct: 0,
+                        exp_ar: "نص الكتاب ص 83: تختلف طريقة حساب معدل الارتداد بين أدوات التحليلات؛ لذا يجب الرجوع إلى تعريف الأداة، وهو قد يساعد على ملاحظة ضعف التفاعل لكنه لا يفسر السبب وحده.",
+                        exp_en: "Textbook p. 83: Bounce rate calculation differs by tool so you must check the tool's definition, and it does not explain the cause on its own."
+                    },
+                    {
+                        tag: "تدرّب 2-(2) - معدل التحويل CVR (ص 83 - 85)",
+                        ar_q: "أي خيار يصف «معدل التحويل» (CVR) بأفضل شكل وفق الكتاب المدرسي؟",
+                        en_q: "Which option best describes 'Conversion Rate' (CVR) according to the textbook?",
+                        options: [
+                            { ar: "نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفاً كالشراء أو التسجيل", en: "The percentage of users or sessions completing a target action such as buying or signing up" },
+                            { ar: "نسبة الصفحات المشاهدة إلى إجمالي عدد صفحات الموقع الإلكتروني", en: "The ratio of viewed pages to the total number of pages on the site" },
+                            { ar: "نسبة المستخدمين الذين غادروا الموقع فوراً بعد مشاهدة الصفحة الأولى", en: "The percentage of users who left the site immediately after the first page" },
+                            { ar: "العدد الإجمالي لمرات تحميل الصور داخل الصفحة الرئيسية للموقع", en: "The total number of image loads inside the website's homepage" }
+                        ],
+                        correct: 0,
+                        exp_ar: "معدل التحويل (CVR) هو نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفاً (مثل الشراء أو التسجيل)، مع تحديد المقام وطريقة الحساب (ص 83 و 85).",
+                        exp_en: "CVR is the percentage of users or sessions that achieved a target action (e.g., purchase or registration), with a defined denominator and calculation (p. 83, 85)."
+                    },
+                    {
+                        tag: "تمارين 3-(2) - التقييم الإرشادي (ص 83 و 86)",
+                        ar_q: "أي خيار يصف «التقييم الإرشادي» (Heuristic Evaluation) بأفضل شكل؟",
+                        en_q: "Which option best describes 'Heuristic Evaluation'?",
+                        options: [
+                            { ar: "طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استناداً إلى قواعد عملية", en: "A method where experts identify user interface problems based on practical guidelines" },
+                            { ar: "طريقة يتم فيها إعداد نمطين ومقارنتهما بالبيانات لمعرفة الأكثر فعالية", en: "A method that prepares two variants and compares them via data for effectiveness" },
+                            { ar: "طريقة يستكشف فيها المستخدمون الموقع وتُراقب قابلية الاستخدام مباشرة", en: "A method where users explore the site while usability is directly observed" },
+                            { ar: "طريقة يتم فيها إحصاء بيانات عددية وتحليل استخدام الموقع تلقائياً", en: "A method that counts numerical data and analyzes website usage automatically" }
+                        ],
+                        correct: 0,
+                        exp_ar: "التقييم الإرشادي مراجعة يجريها خبراء لواجهة المستخدم (UI) استناداً إلى قواعد أو مبادئ إرشادية عملية، وهو شكل من أشكال التقييم النوعي (ص 83 و 86).",
+                        exp_en: "Heuristic evaluation is an expert review of a user interface based on practical heuristics/rules, and is a form of qualitative evaluation (p. 83, 86)."
+                    },
+                    {
+                        tag: "قواعد التقييم الإرشادي - وضوح حالة النظام (ص 83)",
+                        ar_q: "ظهور مؤشر «جاري التحميل...» ورسائل أخطاء الإدخال الواضحة للمستخدم يمثّل أي قاعدة من قواعد التقييم الإرشادي؟",
+                        en_q: "Displaying a 'Loading...' progress indicator and clear input error messages represents which heuristic evaluation rule?",
+                        options: [
+                            { ar: "اختبار المقارنة الثنائي (A/B Testing)", en: "A/B Testing" },
+                            { ar: "معدل الارتداد (Bounce Rate)", en: "Bounce Rate" },
+                            { ar: "وضوح حالة النظام (Visibility of System Status)", en: "Visibility of System Status" },
+                            { ar: "تجميع البيانات العددية (Web Analytics)", en: "Web Analytics" }
+                        ],
+                        correct: 2,
+                        exp_ar: "وضوح حالة النظام يعني توضيح حالة النظام بوضوح للمستخدمين، مثل مؤشرات المعالجة ورسائل أخطاء الإدخال (ص 83).",
+                        exp_en: "Visibility of System Status means clearly showing what the system is doing, such as processing indicators and input error messages (p. 83)."
+                    },
+                    {
+                        tag: "قواعد التقييم الإرشادي - منع الأخطاء (ص 83)",
+                        ar_q: "إظهار رسالة تأكيد «هل أنت متأكد من حذف الملف؟» قبل تنفيذ الحذف النهائي يحقق أي قاعدة إرشادية؟",
+                        en_q: "Showing a confirmation dialog 'Are you sure you want to delete?' before permanent deletion fulfills which heuristic rule?",
+                        options: [
+                            { ar: "منع الأخطاء بجعل ارتكاب الخطأ صعباً على المستخدم", en: "Error prevention by making it hard for users to make mistakes" },
+                            { ar: "توحيد الألوان في جميع الصفحات (الاتساق)", en: "Unifying colors across all pages (Consistency)" },
+                            { ar: "حساب نسبة الجلسات التي أتمّت التسجيل (CVR)", en: "Calculating the ratio of sessions completing registration (CVR)" },
+                            { ar: "قياس عدد الزيارات المتكررة للصفحة الواحدة (PV)", en: "Measuring repeated views of a single page (PV)" }
+                        ],
+                        correct: 0,
+                        exp_ar: "قاعدة «منع الأخطاء» تفحص ما إذا كان التصميم يجعل من الصعب على المستخدمين ارتكاب الأخطاء من الأساس (ص 83).",
+                        exp_en: "Error Prevention checks whether the interface design makes it difficult for users to commit errors in the first place (p. 83)."
+                    },
+                    {
+                        tag: "قواعد التقييم الإرشادي - الاتساق (ص 83)",
+                        ar_q: "ماذا يفحص الخبير عند تطبيق قاعدة «الاتساق» في التقييم الإرشادي لواجهة موقع إلكتروني؟",
+                        en_q: "What does an expert inspect when applying the 'Consistency' heuristic to a website interface?",
+                        options: [
+                            { ar: "نسبة المستخدمين الذين يفتحون الموقع من الهواتف الذكية", en: "The percentage of users opening the site from smartphones" },
+                            { ar: "ما إذا كان التصميم والعمليات موحدة ومتسقة عبر صفحات الموقع", en: "Whether the design and operations are uniform and consistent across the site" },
+                            { ar: "عدد السيرفرات المستخدمة لتخزين قاعدة بيانات العملاء", en: "The number of servers used to store the customer database" },
+                            { ar: "ما إذا كان الموقع يرسل رسائل بريد إلكتروني ترويجية يومياً", en: "Whether the site sends daily promotional emails to subscribers" }
+                        ],
+                        correct: 1,
+                        exp_ar: "قاعدة الاتساق في التقييم الإرشادي تفحص ما إذا كان التصميم والعمليات موحدة عبر الموقع كله (ص 83).",
+                        exp_en: "The Consistency heuristic checks whether design elements and operations are unified across the website (p. 83)."
+                    },
+                    {
+                        tag: "الجمع بين الأدلة الكمية والنوعية (ص 83 و 85)",
+                        ar_q: "لماذا يوصي الكتاب بالجمع بين التقييم الكمي والنوعي بدلاً من الاكتفاء بأحدهما فقط؟",
+                        en_q: "Why does the textbook recommend combining quantitative and qualitative evaluation rather than using only one?",
+                        options: [
+                            { ar: "لأن التقييم النوعي وحده يعطي أرقاماً دقيقة لجميع زوار الموقع", en: "Because qualitative evaluation alone provides exact figures for all visitors" },
+                            { ar: "لأن تحليلات الويب لا تعمل إلا بعد حذف جميع صفحات الموقع القديمة", en: "Because web analytics only works after deleting all old website pages" },
+                            { ar: "لأن المؤشر الكمي لا يفسر السبب وحده، والملاحظة النوعية لا تمثل الجميع بالضرورة", en: "Because quantitative metrics don't explain 'why' alone, and qualitative notes don't represent everyone" },
+                            { ar: "لأن التقييم الكمي يمنع استخدام المقابلات مع زوار الموقع نهائياً", en: "Because quantitative evaluation forbids conducting interviews with site visitors" }
+                        ],
+                        correct: 2,
+                        exp_ar: "نص الكتاب ص 85: «لا يفسر المؤشر الكمي السبب وحده، ولا تمثل الملاحظة النوعية جميع المستخدمين بالضرورة؛ لذلك قد تجمع الدراسة الواحدة بين الأدلة النوعية والكمية».",
+                        exp_en: "Textbook p. 85: Quantitative metrics alone don't explain causes, and qualitative observations don't necessarily represent all users, so combining both gives the clearest picture."
+                    },
+                    {
+                        tag: "تحليل فجوة البيانات (نشاط متجر الكتب ص 85)",
+                        ar_q: "في متجر كتب إلكتروني، إذا كان إجمالي المشاهدات (PV) مرتفعاً جداً لكن معدل التحويل (CVR) منخفضاً، فما الخطوة الأنسب تالياً؟",
+                        en_q: "In an online bookstore, if total Page Views (PV) are very high but Conversion Rate (CVR) is low, what is the best next step?",
+                        options: [
+                            { ar: "إجراء تقييم نوعي (اختبار قابلية استخدام أو مقابلة) لمعرفة سبب عدم إتمام الشراء", en: "Run a qualitative evaluation (usability test or interview) to learn why users don't complete purchases" },
+                            { ar: "إيقاف أداة تحليلات الويب والاعتماد على رأي صاحب المتجر الشخصي فقط", en: "Turn off web analytics and rely solely on the store owner's personal opinion" },
+                            { ar: "مضاعفة الإعلانات فقط دون التحقق مما يربك المستخدمين داخل صفحة الدفع", en: "Simply double ads without checking what confuses users on the checkout page" },
+                            { ar: "الافتراض بأن الموقع ناجح تماماً لأن عدد المشاهدات مرتفع ولا يحتاج أي فحص", en: "Assume the site is completely successful because views are high and skip further checks" }
+                        ],
+                        correct: 0,
+                        exp_ar: "في نشاط ص 85: ارتفاع PV مع انخفاض CVR يعني أن الناس يصلون لكن لا يتخذون إجراءً؛ فالأرقام تشير أين تنظر، والطريقة النوعية تجيب عن السبب.",
+                        exp_en: "Activity p. 85: High PV with low CVR shows visitors arrive but don't convert; numbers show where to look, while qualitative testing reveals why."
+                    },
+                    {
+                        tag: "المثال المحلول (1)-جـ (ص 84)",
+                        ar_q: "لماذا تُعد العبارة «معدل الارتداد يوضح نسبة المستخدمين الذين حققوا إجراءً مستهدفاً» عبارة خاطئة؟",
+                        en_q: "Why is the statement 'Bounce rate shows the percentage of users who completed a target action' false?",
+                        options: [
+                            { ar: "لأن نسبة تحقيق الإجراء المستهدف هي معدل التحويل (CVR) وليس معدل الارتداد", en: "Because the ratio completing a target action is Conversion Rate (CVR), not Bounce Rate" },
+                            { ar: "لأن معدل الارتداد يُستخدم فقط في الصحف المطبوعة وليس في مواقع الويب", en: "Because bounce rate is used only for printed newspapers, not websites" },
+                            { ar: "لأن معدل الارتداد هو مراجعة يجريها الخبراء لقواعد واجهة المستخدم", en: "Because bounce rate is an expert review of user interface guidelines" },
+                            { ar: "لأن معدل الارتداد يقيس دائماً إجمالي عدد المشاهدات المتكررة للصفحة", en: "Because bounce rate always measures total repeated views of a page" }
+                        ],
+                        correct: 0,
+                        exp_ar: "حل المثال المحلول (1)-جـ ص 84: نسبة تحقيق الإجراء المستهدف هي معدل التحويل (CVR)، أما معدل الارتداد فمؤشر للتفاعل (مثاله المبسط الجلسات التي تنتهي بعد صفحة واحدة).",
+                        exp_en: "Worked Example (1)-c p. 84: The ratio achieving a target action is CVR, whereas bounce rate is an engagement metric (e.g., single-page sessions)."
+                    },
+                    {
+                        tag: "تصنيف التقييم الإرشادي (ص 83)",
+                        ar_q: "تحت أي فئة من فئات التقييم يندرج «التقييم الإرشادي» (Heuristic Evaluation)؟",
+                        en_q: "Under which evaluation category does 'Heuristic Evaluation' fall?",
+                        options: [
+                            { ar: "يُعد شكلاً من أشكال التقييم النوعي يُستخدم إلى جانب اختبار قابلية الاستخدام", en: "It is a form of qualitative evaluation used alongside usability testing" },
+                            { ar: "يندرج ضمن تقنيات تشفير الاتصال وحماية الخوادم", en: "It falls under connection encryption and server security" },
+                            { ar: "يُعد بديلاً كاملاً يغني عن الاستماع للمستخدمين أو قياس الأرقام", en: "It is a complete substitute that replaces users and metrics" },
+                            { ar: "يندرج ضمن مؤشرات التقييم الكمي في تحليلات الويب", en: "It falls under quantitative metrics inside web analytics" }
+                        ],
+                        correct: 0,
+                        exp_ar: "نص الكتاب ص 83: التقييم الإرشادي شكل من أشكال التقييم النوعي، يُستخدم إلى جانب اختبار قابلية الاستخدام وطرق أخرى لبحث أسباب مشكلات قابلية الاستخدام.",
+                        exp_en: "Textbook p. 83: Heuristic evaluation is a form of qualitative evaluation used alongside usability testing and other methods."
+                    }
+                ],
+                essay: [
+                    {
+                        source: "السؤال الرئيسي للدرس (ص 82 و ص 85)",
+                        q: "كيف يمكن تقييم موقع إلكتروني، ولماذا من المفيد الجمع بين الأرقام وآراء المستخدمين؟",
+                        en_q: "How can a website be evaluated, and why is it useful to combine numbers with user opinions?",
+                        hint: "اذكر التقييم الكمي (PV وCVR ومعدل الارتداد وA/B) والتقييم النوعي (اختبار قابلية الاستخدام والمقابلات والتقييم الإرشادي) وحدود كل منهما.",
+                        en_hint: "Mention Quantitative (PV, CVR, bounce rate, A/B) and Qualitative (usability testing, interviews, heuristic evaluation) and each one's limits.",
+                        model: "• <b>التقييم الكمي (الأرقام — كم؟):</b> يقيس السلوك والنتائج بالأرقام عبر تحليلات الويب (مثل إجمالي المشاهدات PV ومعدل الارتداد ومعدل التحويل CVR مع تعريف طريقة حساب كل مقياس) واختبار A/B.<br>• <b>التقييم النوعي (الآراء والملاحظة — لماذا؟):</b> يفهم تجربة المستخدم والأسباب المحتملة عبر اختبار قابلية الاستخدام والمقابلات، إضافةً إلى التقييم الإرشادي الذي يجريه الخبراء وفق قواعد عملية.<br>• <b>أهمية الجمع بينهما:</b> المؤشر الكمي لا يفسر السبب وحده، والملاحظة النوعية لا تمثل جميع المستخدمين بالضرورة؛ لذا فإن الجمع بين الأدلة الكمية والنوعية يعطي أوضح صورة لاتخاذ قرارات تحسين سليمة.",
+                        en_model: "• <b>Quantitative Evaluation (Numbers — How much):</b> Measures behavior and outcomes numerically via web analytics (PV, bounce rate, CVR with clear definitions) and A/B testing.<br>• <b>Qualitative Evaluation (Opinions/Observation — Why):</b> Explores user experience and causes via usability testing, interviews, and expert heuristic evaluation.<br>• <b>Why combine them:</b> Quantitative metrics don't explain causes alone, and qualitative observations don't necessarily represent all users; combining both provides the clearest picture."
+                    },
+                    {
+                        source: "سؤال على نمط الامتحان [6 درجات] (ص 84)",
+                        q: "اشرح لماذا ينبغي لفريق موقع إلكتروني استخدام كل من التقييم النوعي والكمي بدلاً من استخدام أحدهما فقط. (راجع: ما تُظهره الأرقام وما تُظهره آراء المستخدمين).",
+                        en_q: "Explain why a website team should use both qualitative and quantitative evaluation instead of just one. (Refer to what numbers show vs. what user opinions show).",
+                        hint: "الأرقام تكشف «ما يحدث وحجمه»، والآراء والملاحظة تكشف «لماذا يحدث».",
+                        en_hint: "Numbers reveal 'what happens and its scale'; user opinions/observation reveal 'why it happens.'",
+                        model: "1. <b>ما تُظهره الأرقام (التقييم الكمي):</b> تكشف حجم الوصول والتفاعل والنتائج بدقة (مثل ارتفاع PV أو انخفاض CVR أو ارتفاع معدل الارتداد)، فتحدد للفريق <b>أين توجد المشكلة وحجمها</b>، لكنها لا تشرح السبب.<br>2. <b>ما تُظهره آراء وملاحظة المستخدمين (التقييم النوعي):</b> تكشف <b>الأسباب الحقيقية</b> وراء تعثر المستخدم أو مغادرته (عبر اختبار قابلية الاستخدام والمقابلات والتقييم الإرشادي)، لكنها تُجرى على عينة محدودة لا تمثل بالضرورة جميع المستخدمين.<br>3. <b>النتيجة:</b> الجمع بينهما يربط «كم» بـ «لماذا» ويمنح الفريق أدلة قوية لتبرير التحسينات.",
+                        en_model: "1. <b>What numbers show (Quantitative):</b> Reveal scale of traffic, engagement, and outcomes (PV, CVR, bounce rate), showing <b>where</b> a problem exists, but not why.<br>2. <b>What user feedback shows (Qualitative):</b> Uncovers <b>root causes</b> of confusion via usability tests, interviews, and heuristic reviews, though on smaller samples.<br>3. <b>Result:</b> Combining both links 'how much' with 'why' to justify improvements."
+                    },
+                    {
+                        source: "توقّف وفكّر (ص 83) - حدود عدّ الزيارات PV",
+                        q: "هل يخبرك عدّ الزيارات (PV) لماذا يغادر الناس الصفحة؟ وما حدود مؤشر PV؟ وأي طريقة تخبرك بالسبب؟",
+                        en_q: "Does counting Page Views (PV) tell you why people leave a page? What are PV's limitations, and which method tells you the reason?",
+                        hint: "PV يشمل المشاهدات المتكررة ولا يساوي الأشخاص الفريدين ولا يفسر السبب.",
+                        en_hint: "PV includes repeat views, does not equal unique people, and cannot explain reasons.",
+                        model: "• <b>الإجابة:</b> <b>لا</b>، عدّ الزيارات (PV) لا يخبرك لماذا يغادر الناس الصفحة.<br>• <b>حدود PV:</b> يقيس إجمالي مرات المشاهدة وقد يشمل مشاهدات متكررة من نفس الشخص، لذا لا يساوي عدد الأشخاص الفريدين، كما يصف الكمية فقط دون السبب.<br>• <b>الطريقة التي تخبرك بالسبب:</b> <b>التقييم النوعي</b>، مثل اختبار قابلية الاستخدام والمقابلات والتقييم الإرشادي.",
+                        en_model: "• <b>Answer:</b> <b>No</b>, counting PV does not tell you why visitors leave.<br>• <b>PV limitations:</b> It counts total views including repeats, does not equal unique people, and only describes volume.<br>• <b>Method for reasons:</b> <b>Qualitative evaluation</b> (usability testing, interviews, heuristic evaluation)."
+                    },
+                    {
+                        source: "المؤشرات الثلاثة في تحليلات الويب (ص 83)",
+                        q: "قارن بين المؤشرات الثلاثة الرئيسية في تحليلات الويب: (PV، معدل الارتداد، معدل التحويل CVR) من حيث المعنى وحدود كل مؤشر.",
+                        en_q: "Compare the three main web analytics metrics (PV, Bounce Rate, CVR) in terms of meaning and limitations.",
+                        hint: "تذكر: PV لا يساوي الفريدين، معدل الارتداد يختلف حسابه حسب الأداة، CVR يتطلب تحديد المقام وطريقة الحساب.",
+                        en_hint: "Remember: PV ≠ unique people; Bounce Rate varies by tool; CVR requires defining the denominator and goal.",
+                        model: "1. <b>PV (مشاهدات الصفحة):</b> العدد الإجمالي لمرات مشاهدة الصفحة؛ <i>حدوده:</i> يشمل المشاهدات المتكررة ولا يساوي عدد الأشخاص الفريدين.<br>2. <b>معدل الارتداد (Bounce Rate):</b> مؤشر للتفاعل يختلف تعريفه وطريقة حسابه بين أدوات التحليلات؛ <i>حدوده:</i> يجب الرجوع لتعريف الأداة، ولا يفسر سبب ضعف التفاعل وحده.<br>3. <b>معدل التحويل (CVR):</b> نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفاً (كالشراء أو التسجيل)؛ <i>حدوده:</i> يتطلب تحديد الهدف والمقام وطريقة الحساب بدقة، ولا يكشف سبب عدم تحويل الآخرين وحده.",
+                        en_model: "1. <b>PV:</b> Total page views; <i>limit:</i> includes repeats and does not equal unique users.<br>2. <b>Bounce Rate:</b> Engagement metric whose definition varies by tool; <i>limit:</i> must check tool definition and cannot explain causes alone.<br>3. <b>CVR:</b> Ratio of users/sessions completing a target action; <i>limit:</i> requires defining the denominator/goal clearly and doesn't explain why others didn't convert."
+                    },
+                    {
+                        source: "التقييم الإرشادي وقواعده الثلاث (ص 83)",
+                        q: "عرّف «التقييم الإرشادي» (Heuristic Evaluation)، واشرح القواعد الإرشادية الثلاث التي تناولها الدرس مع مثال عملي لكل قاعدة.",
+                        en_q: "Define 'Heuristic Evaluation' and explain the three heuristic rules covered in the lesson with a practical example for each.",
+                        hint: "الاتساق، منع الأخطاء، وضوح حالة النظام.",
+                        en_hint: "Consistency, Error Prevention, and Visibility of System Status.",
+                        model: "• <b>التعريف:</b> مراجعة يجريها خبراء لواجهة المستخدم (UI) استناداً إلى قواعد أو مبادئ إرشادية عملية، وهو شكل من أشكال التقييم النوعي.<br>1. <b>الاتساق:</b> توحيد التصميم والعمليات عبر الموقع (<i>مثال:</i> توحيد شكل ومكان أزرار التنقل في كل الصفحات).<br>2. <b>منع الأخطاء:</b> جعل ارتكاب الخطأ صعباً على المستخدم (<i>مثال:</i> طلب تأكيد قبل حذف البيانات أو توضيح صيغة الرقم المطلوب).<br>3. <b>وضوح حالة النظام:</b> إعلام المستخدم بما يحدث بوضوح (<i>مثال:</i> مؤشرات المعالجة/التحميل ورسائل أخطاء الإدخال الواضحة).",
+                        en_model: "• <b>Definition:</b> An expert UI review based on practical heuristics, classified as qualitative evaluation.<br>1. <b>Consistency:</b> Uniform design/operations across pages (e.g., consistent navigation and button placement).<br>2. <b>Error Prevention:</b> Making mistakes hard to commit (e.g., delete confirmation dialogs).<br>3. <b>Visibility of System Status:</b> Clearly showing system state (e.g., loading indicators and clear input error messages)."
+                    },
+                    {
+                        source: "فكّر كمهندس - متجر الكتب الإلكتروني (ص 85)",
+                        q: "في متجر كتب إلكتروني صغير، أظهرت التحليلات أن إجمالي المشاهدات (PV) مرتفع لكن معدل التحويل (CVR) منخفض. فسّر هذه الإشارة، واذكر بيانات إضافية وطريقة نوعية للتحقق، وصعوبة قد يواجهها مستخدم الهاتف ولا تظهر في PV.",
+                        en_q: "In a small online bookstore, analytics show high PV but low CVR. Interpret this signal, name additional data and a qualitative method to investigate, and give one mobile-user difficulty invisible in PV.",
+                        hint: "الناس يصلون لكن لا يشترون؛ تحقق من معدل الارتداد وأجرِ اختبار قابلية استخدام؛ فكر في صغر الأزرار أو صعوبة نموذج الدفع على الهاتف.",
+                        en_hint: "Users arrive but don't buy; check bounce rate and run usability testing; think of tiny mobile buttons or tricky checkout forms.",
+                        model: "• <b>تفسير الإشارة:</b> ارتفاع PV مع انخفاض CVR يشير إلى أن كثيراً من الزوار يتصفحون الكتب لكنهم لا يكملون الشراء، لكن الأرقام لا تحدد السبب وحدها.<br>• <b>بيانات إضافية وطريقة نوعية:</b> نراجع <b>معدل الارتداد والوقت المستغرق</b>، وننفذ <b>اختبار قابلية استخدام قصيراً أو مقابلات</b> مع المستخدمين.<br>• <b>صعوبة لا تظهر في PV:</b> مثل صغر زر «أضف للسلة» على شاشة الهاتف، أو تعقيد خطوات الدفع، أو غياب توضيح تكلفة الشحن للزائر لأول مرة.",
+                        en_model: "• <b>Interpretation:</b> High PV with low CVR means visitors browse pages without completing purchases, though numbers alone don't explain why.<br>• <b>Additional Data &amp; Qualitative Method:</b> Check <b>bounce rate and time on page</b>, and run <b>short usability tests or interviews</b>.<br>• <b>Hidden Mobile Difficulty:</b> Tiny buttons on small screens, confusing checkout fields, or unexpected shipping fees."
+                    },
+                    {
+                        source: "طبّق ما تعلمته - موقع مدرسة بضعف تفاعل (ص 85)",
+                        q: "إذا أظهرت أداة التحليلات مؤشراً يشير إلى ضعف التفاعل في موقع مدرسة، اذكر: (1) مقياساً كمياً يساعد على ملاحظة المشكلة، (2) طريقة نوعية لفهم سببها، (3) حلاً محتملاً يحتاج إلى اختبار.",
+                        en_q: "If analytics indicate weak engagement on a school website, specify: (1) a quantitative metric to spot the issue, (2) a qualitative method to understand its cause, and (3) a potential fix to test.",
+                        hint: "معدل الارتداد + اختبار قابلية استخدام/مقابلات + تبسيط القائمة أو إبراز الروابط المهمة.",
+                        en_hint: "Bounce rate + usability testing/interviews + simplifying navigation or highlighting key links.",
+                        model: "1. <b>المقياس الكمي:</b> ارتفاع <b>معدل الارتداد (Bounce Rate)</b> أو انخفاض <b>معدل التحويل (CVR)</b> في صفحة تحميل الجداول/النتائج.<br>2. <b>الطريقة النوعية:</b> إجراء <b>اختبار قابلية استخدام</b> مع مجموعة من الطلاب وأولياء الأمور (أو مقابلات قصيرة وتقييم إرشادي).<br>3. <b>الحل المحتمل للاختبار:</b> تبسيط شريط التنقل ووضع الروابط الأكثر طلباً (الجداول، النتائج) في أعلى الصفحة ثم قياس الأثر بعد التعديل.",
+                        en_model: "1. <b>Quantitative Metric:</b> High <b>Bounce Rate</b> or low <b>CVR</b> on key forms/downloads.<br>2. <b>Qualitative Method:</b> Conduct <b>usability testing</b> or short <b>interviews</b> with students and parents.<br>3. <b>Potential Fix:</b> Simplify navigation and place top links (schedules, grades) prominently, then test the impact."
+                    },
+                    {
+                        source: "تحدٍّ - صفحة بمعدل ارتداد مرتفع (ص 86)",
+                        q: "صفحة إلكترونية لديها معدل ارتداد مرتفع. صمّم اختباراً نوعياً قصيراً يكشف السبب، وحدّد أول شيء قد تغيّره بناءً على نتائجه.",
+                        en_q: "A webpage has a high bounce rate. Design a short qualitative test to uncover the reason, and specify what you would change first.",
+                        hint: "اطلب من 5 مستخدمين فتح الصفحة وتنفيذ مهمة محددة مع التفكير بصوت مرتفع، ثم أصلح أكبر عائق متكرر.",
+                        en_hint: "Ask 5 users to open the page and complete a realistic task while thinking aloud, then fix the most frequent blocker.",
+                        model: "• <b>تصميم الاختبار النوعي القصير:</b> ندعو 5 مستخدمين مستهدفين لفتح الصفحة (على الهاتف والحاسوب) ونطلب منهم إنجاز هدف الصفحة مع وصف ما يفكرون فيه بصوت مرتفع (اختبار قابلية استخدام قصير)، ثم نسألهم في مقابلة من دقيقتين: «ما الذي أربكك أو جعلك تفكر في المغادرة؟».<br>• <b>ما نغيّره أولاً:</b> نعالج العائق الأكثر تكراراً بين المستخدمين (مثل توضيح العنوان الرئيسي والرسالة في أعلى الصفحة، أو تحسين سرعة التحميل، أو إبراز زر التنقل للخطوة التالية).",
+                        en_model: "• <b>Short Qualitative Test:</b> Ask 5 target users to open the page on mobile/desktop and attempt a real task while thinking aloud, followed by a 2-minute interview on what confused them.<br>• <b>First Change:</b> Fix the most frequent blocker (e.g., unclear headline, slow load, or hidden call-to-action button)."
+                    },
+                    {
+                        source: "تأمّل - اختيار مؤشر واحد فقط (ص 86)",
+                        q: "إذا كان بإمكانك رؤية مؤشر كمي واحد فقط لموقع تستخدمه، فهل تختار PV أم معدل الارتداد أم CVR؟ برّر اختيارك.",
+                        en_q: "If you could view only one quantitative metric for a site you use, would you choose PV, Bounce Rate, or CVR? Justify your choice.",
+                        hint: "قارن بين حجم المشاهدات فقط وبين قياس تحقيق هدف الموقع الفعلي.",
+                        en_hint: "Compare raw view counts vs. measuring whether the site actually achieves its goal.",
+                        model: "في أغلب المواقع ذات الهدف الواضح (مثل متجر أو بوابة تسجيل)، يكون الخيار الأقوى هو <b>معدل التحويل (CVR)</b>؛ لأنه يقيس مباشرة نسبة المستخدمين الذين حققوا الهدف الفعلي من الموقع (شراء أو تسجيل)، بينما قد يرتفع PV لمجرد زيارات متكررة دون فائدة، وقد لا يفسر معدل الارتداد وحده ما إذا كان الزائر وجد إجابته سريعاً أم غادر منزعجاً.",
+                        en_model: "For most goal-driven sites, <b>CVR (Conversion Rate)</b> is the strongest single choice because it directly measures whether visitors accomplish the site's core goal (e.g., signing up or buying), whereas PV can grow from repeats without value and bounce rate is ambiguous alone."
+                    },
+                    {
+                        source: "الفرق بين اختبار قابلية الاستخدام والتقييم الإرشادي (ص 82 - 83)",
+                        q: "كلاهما من طرق التقييم النوعي؛ فرّق بين «اختبار قابلية الاستخدام» و«التقييم الإرشادي» من حيث مَن يُجريه وكيف يتم.",
+                        en_q: "Both are qualitative methods; differentiate between 'Usability Testing' and 'Heuristic Evaluation' in terms of who performs them and how.",
+                        hint: "مستخدمون فعليون تتم مراقبتهم مقابل خبراء يفحصون الواجهة وفق قواعد إرشادية.",
+                        en_hint: "Real users being observed vs. experts inspecting the UI against practical heuristics.",
+                        model: "• <b>اختبار قابلية الاستخدام:</b> يُجرى مع <b>مستخدمين فعليين</b> يستكشفون الموقع وينفذون مهاماً حقيقية بينما يراقب الفريق عملياتهم لتحديد النقاط الصعبة.<br>• <b>التقييم الإرشادي:</b> مراجعة يجريها <b>خبراء</b> لواجهة المستخدم (UI) استناداً إلى قواعد ومبادئ إرشادية عملية (مثل الاتساق ومنع الأخطاء ووضوح حالة النظام) لاكتشاف المشكلات.",
+                        en_model: "• <b>Usability Testing:</b> Involves <b>real users</b> performing actual tasks while evaluators observe where they struggle.<br>• <b>Heuristic Evaluation:</b> Conducted by <b>experts</b> reviewing the UI against practical rules (consistency, error prevention, system status visibility)."
+                    },
+                    {
+                        source: "توقّف وفكّر - تدرّب 2-(1) (ص 85)",
+                        q: "صنّف التقنيات الأربع التالية إلى ما يعتمد على الأرقام وما يعتمد على كلمات وملاحظة الناس: (اختبار قابلية الاستخدام، تحليلات الويب، المقابلات، اختبار A/B).",
+                        en_q: "Classify these four techniques into those based on numbers vs. those based on people's words/observation: (Usability Testing, Web Analytics, Interviews, A/B Testing).",
+                        hint: "اثنان كمي (أرقام) واثنان نوعي (كلمات وملاحظة).",
+                        en_hint: "Two quantitative (numbers) and two qualitative (words/observation).",
+                        model: "• <b>تعتمد على الأرقام (التقييم الكمي):</b> <b>تحليلات الويب</b> و<b>اختبار A/B</b>.<br>• <b>تعتمد على كلمات وملاحظة الناس (التقييم النوعي):</b> <b>اختبار قابلية الاستخدام</b> و<b>المقابلات</b>.",
+                        en_model: "• <b>Based on numbers (Quantitative):</b> <b>Web Analytics</b> and <b>A/B Testing</b>.<br>• <b>Based on people's words/observation (Qualitative):</b> <b>Usability Testing</b> and <b>Interviews</b>."
+                    },
+                    {
+                        source: "اختلاف تعريفات أدوات التحليل (ص 83)",
+                        q: "لماذا ينبّه الكتاب إلى ضرورة «الرجوع إلى تعريف الأداة المستخدمة» عند قراءة معدل الارتداد، و«تحديد المقام وطريقة الحساب» عند قراءة معدل التحويل CVR؟",
+                        en_q: "Why does the textbook warn to 'check the tool's definition' for Bounce Rate and 'specify the denominator and calculation' for CVR?",
+                        hint: "لأن أدوات التحليل تختلف في أسماء المقاييس وطرق حسابها، فالمقارنة دون توحيد التعريف تسبب أخطاء.",
+                        en_hint: "Because analytics tools differ in metric definitions and formulas, so comparing numbers without knowing the formula misleads decisions.",
+                        model: "لأن أسماء المقاييس وطرق حسابها تختلف باختلاف أداة التحليلات وإعداداتها؛ فقد تحسب أداةٌ معدلَ الارتداد على أساس الجلسات ذات الصفحة الواحدة بينما تشترط أداة أخرى مدة زمنية محددة، كما يختلف CVR بحسب ما إذا كان المقام هو «عدد المستخدمين» أم «عدد الجلسات». لذا يجب معرفة التعريف الدقيق قبل التفسير أو المقارنة.",
+                        en_model: "Because analytics platforms define and calculate metrics differently (e.g., bounce rate rules vary, and CVR changes depending on whether the denominator is users or sessions). Knowing the exact definition prevents misinterpretation."
+                    },
+                    {
+                        source: "تطبيق التقييم الإرشادي على نموذج تسجيل (ص 83)",
+                        q: "في نموذج تسجيل إلكتروني، يضغط الطالب «تسجيل» فتُمسح كل البيانات دون إخباره بأي حقل كان خاطئاً. ما القاعدتان الإرشاديتان اللتان أُخِلَّ بهما هنا؟ وكيف تصلحهما؟",
+                        en_q: "In an online registration form, clicking 'Submit' clears all inputs without telling the student which field was wrong. Which two heuristics are violated, and how do you fix them?",
+                        hint: "وضوح حالة النظام + منع الأخطاء.",
+                        en_hint: "Visibility of System Status + Error Prevention.",
+                        model: "• <b>القاعدتان المخالفتان:</b> <b>وضوح حالة النظام</b> (لعدم ظهور رسالة خطأ إدخال واضحة تحدد الحقل الخاطئ) و<b>منع الأخطاء</b> (لمسح البيانات كلها بدل الحفاظ عليها ومنع الإرسال قبل تصحيح الصيغة).<br>• <b>الإصلاح:</b> إظهار رسالة خطأ محددة بجوار الحقل المطلوب، والاحتفاظ بباقي البيانات المكتوبة، وتوضيح تنسيق الإدخال المطلوب مسبقاً.",
+                        en_model: "• <b>Violated Heuristics:</b> <b>Visibility of System Status</b> (no clear input error message) and <b>Error Prevention</b> (wiping user inputs instead of validating cleanly).<br>• <b>Fix:</b> Display specific inline error messages next to the invalid field, preserve entered data, and show format hints beforehand."
+                    },
+                    {
+                        source: "دور اختبار A/B في التقييم الكمي (ص 82)",
+                        q: "كيف يساعد «اختبار A/B» فريق الموقع في اتخاذ قرار موضوعي عند اختلاف الآراء حول تصميمين للصفحة الرئيسية؟",
+                        en_q: "How does 'A/B Testing' help a website team make an objective decision when opinions differ on two homepage designs?",
+                        hint: "يقارن الخيارين ببيانات رقمية فعلية من المستخدمين لمعرفة أيهما يحقق نتائج أفضل.",
+                        en_hint: "It compares both options with real numerical user data to see which yields better results.",
+                        model: "بدلاً من الجدال القائم على الآراء الشخصية داخل الفريق، يعرض <b>اختبار A/B</b> الخيارين (A وB) على المستخدمين ويقارن نتائجهما بالأرقام (مثل معدل التحويل أو النقرات) للتحقق بموضوعية من أيهما يؤدي إلى نتائج أفضل.",
+                        en_model: "Instead of relying on subjective internal opinions, <b>A/B Testing</b> compares both options (A and B) with real users and numerical metrics to objectively determine which produces better results."
+                    },
+                    {
+                        source: "ربط الدرس 4-3 بالتخطيط والتحسين (ص 82 و 85)",
+                        q: "لماذا نحتاج إلى «أكثر من نوع من الأدلة» لتبرير توصية بتحسين موقع إلكتروني أمام أصحاب المصلحة؟",
+                        en_q: "Why do we need 'more than one type of evidence' to justify a website improvement recommendation to stakeholders?",
+                        hint: "الدليل الكمي يثبت حجم الأثر، والدليل النوعي يشرح السبب ويقترح الحل العملي.",
+                        en_hint: "Quantitative evidence proves the impact/scale; qualitative evidence explains the cause and guides the fix.",
+                        model: "لأن الجمع بين الدليل الكمي (مثل انخفاض CVR أو ارتفاع معدل الارتداد) والدليل النوعي (مثل ملاحظات اختبار قابلية الاستخدام ومراجعة الخبراء الإرشادية) يثبت لأصحاب المصلحة <b>حجم المشكلة بالأرقام</b> و<b>سببها الحقيقي</b> معاً، مما يجعل توصية التحسين مقنعة ومبنية على حقائق لا على تخمينات.",
+                        en_model: "Combining quantitative evidence (e.g., low CVR or high bounce rate) with qualitative evidence (usability test findings and expert heuristic reviews) proves both the <b>scale</b> and the <b>cause</b> of the issue, making recommendations convincing and evidence-based."
+                    }
+                ]
+            },
+            homework: {
+                mcq: [
+                    {
+                        tag: "تصنيف طرق التقييم - تمارين 3-(1) (ص 86)",
+                        ar_q: "إجراء مقابلات مع المستخدمين للاستماع إلى انطباعاتهم وطلبات التحسين يندرج تحت:",
+                        en_q: "Conducting interviews with users to listen to their impressions and improvement requests falls under:",
+                        options: [
+                            { ar: "التقييم الكمي المعتمد على إحصاءات الخادم", en: "Quantitative evaluation based on server statistics" },
+                            { ar: "تشفير بيانات الجلسة عبر بروتوكول HTTPS", en: "Encrypting session data via the HTTPS protocol" },
+                            { ar: "التقييم النوعي المعتمد على فهم تجربة المستخدم", en: "Qualitative evaluation focused on understanding user experience" },
+                            { ar: "قياس معدل الارتداد باستخدام أدوات التحليلات", en: "Measuring bounce rate using web analytics tools" }
+                        ],
+                        correct: 2,
+                        exp_ar: "المقابلات من تقنيات التقييم النوعي لفهم انطباعات المستخدمين واحتياجاتهم واستيائهم (ص 82 وتمرين 3-(1) ص 86).",
+                        exp_en: "Interviews are a qualitative evaluation method used to capture user impressions, needs, and frustrations (p. 82, 86)."
+                    },
+                    {
+                        tag: "تصنيف طرق التقييم - تمارين 3-(1) (ص 86)",
+                        ar_q: "إحصاء عدد مرات الوصول ومشاهدات الصفحة للموقع الإلكتروني يندرج تحت:",
+                        en_q: "Counting the number of visits and page views on a website falls under:",
+                        options: [
+                            { ar: "المقابلات الشخصية المفتوحة مع أصحاب المصلحة", en: "Open personal interviews with project stakeholders" },
+                            { ar: "التقييم الكمي المعتمد على البيانات العددية", en: "Quantitative evaluation based on numerical data" },
+                            { ar: "التقييم الإرشادي الذي يجريه الخبراء للواجهة", en: "Heuristic evaluation performed by interface experts" },
+                            { ar: "اختبار قابلية الاستخدام بمراقبة سلوك الزوار", en: "Usability testing by observing visitor behavior" }
+                        ],
+                        correct: 1,
+                        exp_ar: "إحصاء عدد مرات الوصول ومشاهدات الصفحة (PV) بيانات عددية تندرج تحت التقييم الكمي (تمرين 3-(1) ص 86).",
+                        exp_en: "Counting visits and page views produces numerical data, which belongs to quantitative evaluation (Exercise 3-(1), p. 86)."
+                    },
+                    {
+                        tag: "المثال المحلول (1)-أ (ص 84)",
+                        ar_q: "أي من العبارات التالية تُعد عبارة صحيحة تماماً وفق مفاهيم الدرس 4-3؟",
+                        en_q: "Which of the following statements is completely accurate according to Lesson 4-3 concepts?",
+                        options: [
+                            { ar: "يمكن للدراسة الواحدة أن تجمع بين طرق التقييم النوعية والكمية معاً", en: "A single evaluation study can combine both qualitative and quantitative methods" },
+                            { ar: "عدّ الزيارات (PV) يساوي دائماً عدد الأشخاص الفريدين الذين زاروا الموقع", en: "Page Views (PV) always equals the exact number of unique visitors" },
+                            { ar: "التقييم النوعي يستخدم البيانات العددية فقط لحساب عدد المشاهدات", en: "Qualitative evaluation uses only numerical data to count page views" },
+                            { ar: "معدل الارتداد يوضح نسبة المستخدمين الذين أتمّوا عملية الشراء بنجاح", en: "Bounce rate indicates the ratio of users who completed a purchase" }
+                        ],
+                        correct: 0,
+                        exp_ar: "نص الكتاب ص 82 و 85: قد تجمع الدراسة الواحدة بين الأدلة النوعية والكمية لأن كل نوع يكمل الآخر.",
+                        exp_en: "Textbook p. 82 & 85: A single study may combine qualitative and quantitative evidence because they complement each other."
+                    },
+                    {
+                        tag: "تحليلات الويب - التعريف (ص 83)",
+                        ar_q: "ما المقصود بمصطلح «تحليلات الويب» (Web Analytics)؟",
+                        en_q: "What is meant by the term 'Web Analytics'?",
+                        options: [
+                            { ar: "تعديل ألوان الخطوط وتقريب صور المنتجات وأسعارها داخل صفحة الويب", en: "Adjusting font colors and grouping product images and prices on a webpage" },
+                            { ar: "جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج", en: "Collecting, measuring, and analyzing site usage data to understand reach, engagement, and outcomes" },
+                            { ar: "وضع خوادم الويب في منطقة معزولة لحمايتها من الهجمات الإلكترونية", en: "Placing web servers in a demilitarized zone to protect them from attacks" },
+                            { ar: "إجراء مقابلات صوتية مع العملاء لمعرفة رأيهم في جودة المنتجات المباعة", en: "Conducting audio interviews with customers about the quality of sold products" }
+                        ],
+                        correct: 1,
+                        exp_ar: "تحليلات الويب هي جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج، وهي من أدوات التقييم الكمي (ص 83 و 85).",
+                        exp_en: "Web analytics is the collection, measurement, and analysis of site usage data to understand access, engagement, and results (p. 83, 85)."
+                    },
+                    {
+                        tag: "سؤال «كم؟» مقابل «لماذا؟» (ص 83 - 84)",
+                        ar_q: "أراد مدير موقع معرفة «كم عدد الطلاب الذين حمّلوا جدول الامتحانات هذا الأسبوع؟». أي فئة تقييم تجيب عن هذا السؤال؟",
+                        en_q: "A site manager wants to know 'How many students downloaded the exam schedule this week?' Which evaluation category answers this?",
+                        options: [
+                            { ar: "التقييم الكمي باستخدام تحليلات الويب", en: "Quantitative evaluation using web analytics" },
+                            { ar: "مراقبة تعبيرات المستخدمين في المعمل", en: "Observing users' expressions in a lab" },
+                            { ar: "المقابلات النوعية مع أولياء الأمور", en: "Qualitative interviews with parents" },
+                            { ar: "التقييم الإرشادي لقواعد منع الأخطاء", en: "Heuristic evaluation of error prevention rules" }
+                        ],
+                        correct: 0,
+                        exp_ar: "السؤال يبدأ بـ «كم عدد...» ويبحث عن قياس عددي للسلوك والنتائج، لذا يجيبه التقييم الكمي عبر تحليلات الويب (ص 82 - 84).",
+                        exp_en: "A 'How many' question seeks numerical measurement of behavior/outcomes, answered by quantitative evaluation via web analytics."
+                    },
+                    {
+                        tag: "تفسير PV عند تكرار التحديث (ص 83)",
+                        ar_q: "إذا فتح طالب واحد صفحة النتائج وحدثها 5 مرات متتالية، فكم يُضاف إلى مؤشر «PV» (مشاهدات الصفحة)؟",
+                        en_q: "If one single student opens the results page and refreshes it 5 times in a row, how much is added to 'PV' (Page Views)?",
+                        options: [
+                            { ar: "يُضاف 1 فقط لأن الشخص فريد واحد", en: "Only 1 is added because it is a single unique person" },
+                            { ar: "يُخصم من معدل التحويل CVR تلقائياً بمقدار 5%", en: "5% is automatically deducted from the CVR metric" },
+                            { ar: "لا يُضاف أي شيء إلا إذا اشترى الطالب منتجاً", en: "Nothing is added unless the student buys a product" },
+                            { ar: "تُضاف 5 مشاهدات لأن PV يشمل المشاهدات المتكررة", en: "5 views are added because PV includes repeated views" }
+                        ],
+                        correct: 3,
+                        exp_ar: "مؤشر PV يقيس إجمالي مرات مشاهدة الصفحة ويشمل المشاهدات المتكررة، ولا يساوي عدد الأشخاص الفريدين (ص 83).",
+                        exp_en: "PV counts total page loads including repeated views by the same user, and does not equal unique people (p. 83)."
+                    },
+                    {
+                        tag: "تمارين 2 - إكمال الفقرة (ص 86)",
+                        ar_q: "في تمرين إكمال الفقرة (ص 86): «من المقاييس الشائعة ( 3 ) لإجمالي مرات مشاهدة الصفحة، و( 4 ) لمتابعة التفاعل، و( 5 ) لنسبة تحقيق هدف محدد». ما الترتيب الصحيح؟",
+                        en_q: "In Exercise 2 (p. 86): 'Common metrics include (3) for total page views, (4) for tracking engagement, and (5) for the ratio achieving a target goal.' What is the right order?",
+                        options: [
+                            { ar: "(3) المقابلات — (4) CVR — (5) معدل الارتداد", en: "(3) Interviews — (4) CVR — (5) Bounce Rate" },
+                            { ar: "(3) معدل الارتداد — (4) PV — (5) اختبار A/B", en: "(3) Bounce Rate — (4) PV — (5) A/B Testing" },
+                            { ar: "(3) معدل التحويل — (4) التقييم الإرشادي — (5) PV", en: "(3) CVR — (4) Heuristic Evaluation — (5) PV" },
+                            { ar: "(3) PV — (4) معدل الارتداد — (5) معدل التحويل (CVR)", en: "(3) PV — (4) Bounce Rate — (5) Conversion Rate (CVR)" }
+                        ],
+                        correct: 3,
+                        exp_ar: "الترتيب الصحيح في تمرين 2 ص 86: (3) PV (مشاهدات الصفحة)، (4) معدل الارتداد، (5) معدل التحويل (CVR).",
+                        exp_en: "Correct order in Exercise 2 (p. 86): (3) PV, (4) Bounce Rate, (5) Conversion Rate (CVR)."
+                    },
+                    {
+                        tag: "حساب معدل التحويل CVR (ص 83)",
+                        ar_q: "إذا زار صفحة التسجيل 200 جلسة، وأتمّ 40 منها التسجيل بنجاح، فكم يبلغ «معدل التحويل» (CVR) محسوباً على أساس الجلسات؟",
+                        en_q: "If a registration page receives 200 sessions and 40 of them complete registration, what is the 'Conversion Rate' (CVR) based on sessions?",
+                        options: [
+                            { ar: "5% (200 ÷ 40)", en: "5% (200 ÷ 40)" },
+                            { ar: "20% (40 ÷ 200 × 100)", en: "20% (40 ÷ 200 × 100)" },
+                            { ar: "40% (عدد المسجلين مباشرة)", en: "40% (raw number of sign-ups)" },
+                            { ar: "80% (نسبة غير المسجلين)", en: "80% (ratio of non-sign-ups)" }
+                        ],
+                        correct: 1,
+                        exp_ar: "معدل التحويل CVR = (عدد الجلسات التي حققت الهدف ÷ إجمالي الجلسات) × 100 = (40 ÷ 200) × 100 = 20% (ص 83).",
+                        exp_en: "CVR = (converted sessions ÷ total sessions) × 100 = (40 ÷ 200) × 100 = 20% (p. 83)."
+                    },
+                    {
+                        tag: "قواعد التقييم الإرشادي (ص 83)",
+                        ar_q: "أي مما يلي لا يُعد من الأمثلة الثلاثة للقواعد الإرشادية المذكورة في الدرس 4-3 (ص 83)؟",
+                        en_q: "Which of the following is NOT one of the three heuristic rule examples listed in Lesson 4-3 (p. 83)?",
+                        options: [
+                            { ar: "قانون مور (Moore's Law)", en: "Moore's Law" },
+                            { ar: "وضوح حالة النظام (Visibility of System Status)", en: "Visibility of System Status" },
+                            { ar: "الاتساق (Consistency)", en: "Consistency" },
+                            { ar: "منع الأخطاء (Error Prevention)", en: "Error Prevention" }
+                        ],
+                        correct: 0,
+                        exp_ar: "القواعد الإرشادية الثلاث في الدرس ص 83 هي: الاتساق، ومنع الأخطاء، ووضوح حالة النظام. أما قانون مور فمن الدرس 1-1.",
+                        exp_en: "The three heuristic rules on p. 83 are Consistency, Error Prevention, and Visibility of System Status. Moore's Law is from Lesson 1-1."
+                    },
+                    {
+                        tag: "مشكلة غياب وضوح حالة النظام (ص 83)",
+                        ar_q: "ضغط زائر على زر «دفع الآن» فتجمدت الشاشة 10 ثوانٍ دون أي مؤشر معالجة أو رسالة، فظن أن الموقع معطل وأغلقه. أي قاعدة إرشادية غابت هنا؟",
+                        en_q: "A visitor clicks 'Pay Now' and the screen freezes for 10 seconds with no spinner or message, causing them to close the site. Which heuristic was violated?",
+                        options: [
+                            { ar: "مبدأ التقارب البصري للبطاقات", en: "Visual proximity of product cards" },
+                            { ar: "توحيد خط التذييل (الاتساق)", en: "Footer font uniformity (Consistency)" },
+                            { ar: "وضوح حالة النظام للمستخدم", en: "Visibility of System Status" },
+                            { ar: "اختبار مقارنة النسختين A/B", en: "A/B variant comparison testing" }
+                        ],
+                        correct: 2,
+                        exp_ar: "مؤشرات المعالجة والتحميل ورسائل أخطاء الإدخال جزء أساسي من قاعدة «وضوح حالة النظام» في التقييم الإرشادي (ص 83).",
+                        exp_en: "Processing indicators and input error messages are core examples of the 'Visibility of System Status' heuristic (p. 83)."
+                    },
+                    {
+                        tag: "تطبيق التقييم النوعي في موقع مدرسة (ص 85)",
+                        ar_q: "لاحظت مدرسة ارتفاع معدل الارتداد في صفحة الأنشطة. أي إجراء يساعدها فعلياً على فهم «لماذا» يغادر الطلاب الصفحة سريعاً؟",
+                        en_q: "A school notices a high bounce rate on its Activities page. Which action actually helps them understand 'why' students leave quickly?",
+                        options: [
+                            { ar: "مراقبة مجموعة طلاب أثناء تصفح الصفحة وإجراء مقابلات قصيرة معهم", en: "Observing a group of students browsing the page and interviewing them briefly" },
+                            { ar: "تغيير اسم نطاق الموقع الإلكتروني دون سؤال الطلاب", en: "Changing the website domain name without asking students" },
+                            { ar: "إخفاء تقارير تحليلات الويب عن إدارة المدرسة نهائياً", en: "Hiding web analytics reports from school management" },
+                            { ar: "إعادة حساب إجمالي مشاهدات الصفحة PV عشر مرات يومياً", en: "Recalculating total Page Views (PV) ten times every day" }
+                        ],
+                        correct: 0,
+                        exp_ar: "مراقبة الطلاب (اختبار قابلية الاستخدام) وإجراء مقابلات قصيرة معهم من طرق التقييم النوعي التي تكشف سبب ضعف التفاعل (ص 82 و 85).",
+                        exp_en: "Observing students (usability testing) and short interviews are qualitative methods that uncover why engagement is weak (p. 82, 85)."
+                    },
+                    {
+                        tag: "حدود الملاحظة النوعية (ص 85)",
+                        ar_q: "ما القيد الرئيسي الذي ينبغي الانتباه إليه عند الاعتماد على «الملاحظة النوعية والمقابلات» وحدها دون بيانات كمية؟",
+                        en_q: "What main limitation must be kept in mind when relying on 'qualitative observation and interviews' alone without quantitative data?",
+                        options: [
+                            { ar: "أن المقابلات لا تستطيع الكشف عن أي مشكلة في تجربة المستخدم نهائياً", en: "Interviews are completely incapable of revealing any user experience issue" },
+                            { ar: "أن الملاحظة النوعية لعينة صغيرة لا تمثل جميع مستخدمي الموقع بالضرورة", en: "Qualitative observations from a small sample do not necessarily represent all site users" },
+                            { ar: "أن التقييم النوعي يتطلب دائماً تشغيل أدوات تحليلات ويب مدفوعة", en: "Qualitative evaluation always requires running paid web analytics tools" },
+                            { ar: "أن التقييم النوعي يركز فقط على سرعة الاتصال بالإنترنت ولا يهتم بالواجهة", en: "Qualitative evaluation focuses solely on internet speed and ignores the UI" }
+                        ],
+                        correct: 1,
+                        exp_ar: "نص الكتاب ص 85: «ولا تمثل الملاحظة النوعية جميع المستخدمين بالضرورة؛ لذلك قد تجمع الدراسة الواحدة بين الأدلة النوعية والكمية».",
+                        exp_en: "Textbook p. 85: Qualitative observation does not necessarily represent all users, which is why combining qualitative and quantitative evidence is valuable."
+                    },
+                    {
+                        tag: "استخدام اختبار A/B (ص 82)",
+                        ar_q: "قام فريق موقع بتجربة عنوانين مختلفين لصفحة الاشتراك وقاس بالأرقام أيهما حقق تسجيلاً أكبر. ما اسم هذه الطريقة؟",
+                        en_q: "A website team tested two different headlines on a signup page and measured numerically which achieved more signups. What is this method called?",
+                        options: [
+                            { ar: "المخطط الهيكلي (Wireframe)", en: "Wireframe" },
+                            { ar: "المقابلات النوعية (Interviews)", en: "Qualitative Interviews" },
+                            { ar: "التقييم الإرشادي (Heuristic Evaluation)", en: "Heuristic Evaluation" },
+                            { ar: "اختبار A/B (تقييم كمي)", en: "A/B Testing (Quantitative Evaluation)" }
+                        ],
+                        correct: 3,
+                        exp_ar: "اختبار A/B هو مقارنة خيارين بالأرقام للتحقق من أيهما يؤدي إلى نتائج أفضل، وهو من أدوات التقييم الكمي (ص 82).",
+                        exp_en: "A/B Testing compares two variants numerically to see which yields better outcomes, and is a quantitative evaluation tool (p. 82)."
+                    },
+                    {
+                        tag: "فكّر كمهندس - قرار متجر الكتب (ص 85)",
+                        ar_q: "في نشاط متجر الكتب الإلكتروني (ص 85)، ما التوصية الهندسية الصحيحة لتقييم ما إذا كان الموقع يعمل لصالح العملاء؟",
+                        en_q: "In the online bookstore activity (p. 85), what is the sound engineering recommendation to evaluate if the site works for customers?",
+                        options: [
+                            { ar: "الاكتفاء بعدّ مشاهدات الصفحة الرئيسية فقط دون أي مؤشر آخر", en: "Relying solely on homepage view counts without any other metric" },
+                            { ar: "استخدام الطرق الكمية والنوعية معاً لجمع أدلة متكاملة عن الأداء والأسباب", en: "Using both quantitative and qualitative methods together for complete evidence" },
+                            { ar: "إلغاء التقييم تماماً والانتقال مباشرة لتغيير ألوان الموقع عشوائياً", en: "Skipping evaluation completely and changing site colors randomly" },
+                            { ar: "الاعتماد على رأي صاحب المتجر الشخصي لأنه يعرف بضاعته جيداً", en: "Relying on the store owner's personal opinion since they know their books" }
+                        ],
+                        correct: 1,
+                        exp_ar: "في نشاط ص 85، القرار السليم هو استخدام الطرق الكمية والنوعية معاً لتجنب التحيز الشخصي وفهم كل من الأرقام وأسباب سلوك العملاء.",
+                        exp_en: "In the p. 85 activity, combining quantitative and qualitative methods avoids personal bias and reveals both metrics and customer reasons."
+                    },
+                    {
+                        tag: "الخلاصة الذهبية للدرس 4-3 (ص 86)",
+                        ar_q: "ما الجملة التي تلخّص بدقة العلاقة بين التقييم الكمي والتقييم النوعي كما وردت في خلاصة الدرس (ص 86)؟",
+                        en_q: "Which sentence accurately summarizes the relationship between quantitative and qualitative evaluation from the lesson summary (p. 86)?",
+                        options: [
+                            { ar: "التقييم الكمي يُظهر مقدار الاستخدام، والتقييم النوعي يُظهر السبب، والجمع بينهما يوضح الصورة", en: "Quantitative shows how much usage occurs, qualitative shows why, and combining them clarifies the picture" },
+                            { ar: "التقييم النوعي يغني دائماً عن تحليلات الويب في كل المواقع الكبيرة", en: "Qualitative always eliminates the need for web analytics on large sites" },
+                            { ar: "التقييم الكمي يكشف الأسباب، والتقييم النوعي يحصي عدد الزيارات فقط", en: "Quantitative reveals causes, while qualitative only counts visits" },
+                            { ar: "مؤشر PV وحده يكفي لتفسير كل مشكلات تجربة المستخدم في الموقع", en: "The PV metric alone is sufficient to explain every UX issue on a site" }
+                        ],
+                        correct: 0,
+                        exp_ar: "الخلاصة ص 86: التقييم الكمي (PV، معدل الارتداد، CVR) يُظهر مقدار الاستخدام؛ والتقييم النوعي (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) يُظهر السبب. اجمع بينهما لتقييم موقع ما بوضوح.",
+                        exp_en: "Summary p. 86: Quantitative evaluation shows how much usage happens, qualitative evaluation shows why, and combining them evaluates a site clearly."
+                    }
+                ],
+                essay: [
+                    {
+                        source: "واجب منزلي 1 - مقارنة شاملة بين النوعي والكمي (ص 82)",
+                        q: "عقد مقارنة منظمة بين «التقييم النوعي» و«التقييم الكمي» من حيث: السؤال الذي يجيب عنه كل منهما، الغرض، ومثالين على التقنيات المستخدمة في كل فئة.",
+                        en_q: "Compare 'Qualitative Evaluation' and 'Quantitative Evaluation' in terms of: the question each answers, its purpose, and two example techniques for each.",
+                        hint: "لماذا مقابل كم؛ الفهم التفصيلي مقابل القياس بالأرقام.",
+                        en_hint: "'Why' vs. 'How much'; detailed understanding vs. numerical measurement.",
+                        model: "• <b>التقييم النوعي:</b> يجيب عن <b>«لماذا؟»</b>، غرضه فهم تجربة المستخدم وأسباب السلوك والمشكلات، ومن تقنياته: <b>اختبار قابلية الاستخدام، المقابلات، والتقييم الإرشادي</b>.<br>• <b>التقييم الكمي:</b> يجيب عن <b>«كم؟»</b>، غرضه قياس السلوك والنتائج بالأرقام ومقاييس محددة، ومن تقنياته: <b>تحليلات الويب (PV، معدل الارتداد، CVR) واختبار A/B</b>.",
+                        en_model: "• <b>Qualitative Evaluation:</b> Answers <b>'Why?'</b>, aims to understand user experience and root causes; techniques: <b>usability testing, interviews, heuristic evaluation</b>.<br>• <b>Quantitative Evaluation:</b> Answers <b>'How much?'</b>, aims to measure behavior numerically; techniques: <b>web analytics (PV, bounce rate, CVR) and A/B testing</b>."
+                    },
+                    {
+                        source: "واجب منزلي 2 - لماذا لا يكفي مؤشر PV لقياس نجاح موقع؟ (ص 83)",
+                        q: "افتخر صاحب موقع إخباري بأن صفحته حققت 10,000 مشاهدة (PV) في يوم واحد. اذكر سببين يوضحان لماذا لا يكفي هذا الرقم وحده للحكم على نجاح الموقع.",
+                        en_q: "A news site owner boasts of 10,000 Page Views (PV) in one day. Give two reasons why this number alone is not enough to judge site success.",
+                        hint: "المشاهدات المتكررة (لا يساوي الأشخاص الفريدين) + عدم معرفة هل تفاعل الزوار أم غادروا فوراً.",
+                        en_hint: "Repeat views (not unique people) + doesn't show engagement, bounce rate, or goal completion.",
+                        model: "1. <b>PV يشمل المشاهدات المتكررة ولا يساوي عدد الأشخاص الفريدين:</b> فقد يكون عدد قليل من الزوار أعادوا تحميل الصفحة مرات كثيرة.<br>2. <b>لا يقيس جودة التفاعل أو تحقيق الهدف:</b> قد تكون الزيارات مرتفعة لكن معدل الارتداد مرتفع أيضاً ومعدل التحويل (مثل الاشتراك أو قراءة المقالات) منخفض جداً، ولا يفسر PV رضا المستخدمين.",
+                        en_model: "1. <b>PV includes repeated views and does not equal unique people:</b> A small group refreshing the page repeatedly can inflate PV.<br>2. <b>Doesn't measure engagement or goals:</b> High PV can coexist with high bounce rates, low CVR, and frustrated visitors."
+                    },
+                    {
+                        source: "واجب منزلي 3 - حساب وتفسير معدل التحويل CVR (ص 83)",
+                        q: "في موقع حجز دورات تدريبية، بلغ عدد الجلسات في صفحة الدورة 400 جلسة، وأتمّ 24 جلسة التسجيل في الدورة. احسب معدل التحويل (CVR) مع توضيح المقام المستخدم، ثم اقترح طريقة نوعية لمعرفة سبب عدم تسجيل الباقين.",
+                        en_q: "On a course booking page, there were 400 sessions and 24 completed enrollment. Calculate CVR stating the denominator, then suggest a qualitative method to learn why others didn't enroll.",
+                        hint: "24 ÷ 400 × 100 = 6%؛ المقام هو إجمالي الجلسات.",
+                        en_hint: "24 ÷ 400 × 100 = 6%; denominator is total sessions.",
+                        model: "• <b>الحساب:</b> CVR = (24 ÷ 400) × 100 = <b>6%</b> (المقام المستخدم هو <b>إجمالي الجلسات = 400</b>، والهدف هو إتمام التسجيل).<br>• <b>الطريقة النوعية المقترحة:</b> إجراء <b>اختبار قابلية استخدام</b> أو <b>مقابلات قصيرة</b> مع طلاب زاروا صفحة الدورة لفهم هل العائق في السعر أم غموض المواعيد أم صعوبة نموذج التسجيل.",
+                        en_model: "• <b>Calculation:</b> CVR = (24 ÷ 400) × 100 = <b>6%</b> (denominator = <b>400 total sessions</b>, target = enrollment).<br>• <b>Qualitative Method:</b> Conduct <b>usability testing</b> or short <b>interviews</b> to uncover whether barriers are unclear schedules, pricing, or form friction."
+                    },
+                    {
+                        source: "واجب منزلي 4 - متى يكون معدل الارتداد مضللاً؟ (ص 83)",
+                        q: "صفحة «أرقام الطوارئ وساعات عمل العيادة» لديها معدل ارتداد مرتفع (85%). هل يعني ذلك بالضرورة أن الصفحة سيئة؟ فسّر إجابتك وفق حدود معدل الارتداد في الدرس.",
+                        en_q: "A 'Clinic Emergency Numbers & Hours' page has an 85% bounce rate. Does this necessarily mean the page is bad? Explain using the lesson's limitations on Bounce Rate.",
+                        hint: "معدل الارتداد لا يفسر السبب وحده؛ ربما وجد الزائر رقم الهاتف فوراً وغادر راضياً!",
+                        en_hint: "Bounce rate alone doesn't explain the cause; visitors may have found the phone number immediately and left satisfied!",
+                        model: "<b>لا، ليس بالضرورة أن تكون الصفحة سيئة؛</b> لأن معدل الارتداد مؤشر كمي <b>لا يفسر السبب وحده</b> (كما يختلف تعريفه حسب أداة التحليل). ففي صفحة ساعات العمل أو أرقام الطوارئ، قد يدخل المريض، يجد الرقم والموعد فوراً على الصفحة الأولى، ثم يغادر للاتصال بالعيادة وهو راضٍ تماماً!",
+                        en_model: "<b>Not necessarily;</b> Bounce Rate <b>does not explain the cause alone</b> (and varies by tool definition). On a clinic hours/phone page, a visitor may find the exact number immediately and leave satisfied to make the call."
+                    },
+                    {
+                        source: "واجب منزلي 5 - تطبيق قاعدة الاتساق في التقييم الإرشادي (ص 83)",
+                        q: "أعطِ مثالين ملموسين على خلل في قاعدة «الاتساق» (Consistency) داخل موقع إلكتروني، واشرح أثرهما على المستخدم.",
+                        en_q: "Give two concrete examples of violating the 'Consistency' heuristic on a website, and explain their impact on users.",
+                        hint: "تغيير تسمية نفس الإجراء أو تغيير موضع قائمة التنقل والأزرار بين الصفحات.",
+                        en_hint: "Changing button labels for the same action or shifting navigation/button positions across pages.",
+                        model: "1. <b>تغيير المصطلحات لنفس الإجراء:</b> استخدام «شراء» في صفحة، و«حجز» في صفحة ثانية، و«متابعة» في صفحة ثالثة لنفس الخطوة.<br>2. <b>تغيير موضع ولون الأزرار:</b> وضع زر «تأكيد» أزرق على اليمين في نموذج، ثم نقله إلى اليسار باللون الأحمر في نموذج آخر.<br>• <b>الأثر:</b> يرتبك المستخدم ويضطر لإعادة تعلم الواجهة في كل صفحة، مما يبطئ إنجاز المهمة ويزيد الأخطاء.",
+                        en_model: "1. <b>Inconsistent labels:</b> Calling the same action 'Buy,' 'Book,' and 'Proceed' on different pages.<br>2. <b>Shifting button positions/colors:</b> Placing 'Confirm' on the right in blue on one screen and on the left in red on another.<br>• <b>Impact:</b> Confuses users, slows navigation, and increases errors."
+                    },
+                    {
+                        source: "واجب منزلي 6 - تطبيق قاعدة منع الأخطاء (ص 83)",
+                        q: "كيف يطبّق مصمم واجهة المستخدم قاعدة «منع الأخطاء» (Error Prevention) في صفحة دفع إلكتروني أو نموذج تسجيل؟ اذكر مثالين.",
+                        en_q: "How does a UI designer apply 'Error Prevention' on an online checkout or registration form? Give two examples.",
+                        hint: "توضيح صيغة الإدخال، تعطيل الزر قبل اكتمال الحقول المطلوبة، أو رسالة تأكيد قبل الإجراء النهائي.",
+                        en_hint: "Format hints, input validation before submit, or confirmation steps before irreversible actions.",
+                        model: "1. <b>توضيح صيغة الإدخال والتحقق المسبق:</b> تحديد نوع الحقل (مثل أرقام فقط لرقم الهاتف أو تقويم لاختيار التاريخ) لمنع كتابة صيغ خاطئة.<br>2. <b>شاشة مراجعة وتأكيد قبل الإجراء النهائي:</b> عرض ملخص الطلب والمبلغ مع زر «تأكيد الدفع» لمنع إرسال طلب خاطئ بضغطة غير مقصودة.",
+                        en_model: "1. <b>Format guidance &amp; input constraints:</b> Using date pickers or numeric-only phone fields to prevent typos.<br>2. <b>Review &amp; confirmation screen:</b> Showing an order summary before final payment to prevent accidental orders."
+                    },
+                    {
+                        source: "واجب منزلي 7 - تطبيق قاعدة وضوح حالة النظام (ص 83)",
+                        q: "اذكر مثالين من واقع استخدامك اليومي للمواقع والتطبيقات يوضحان تطبيق قاعدة «وضوح حالة النظام» (Visibility of System Status).",
+                        en_q: "Give two everyday examples from websites or apps that demonstrate 'Visibility of System Status.'",
+                        hint: "شريط تقدم رفع الملفات، مؤشر جاري التحميل، رسالة خطأ محددة بجوار الحقل، أو شريط خطوات الشراء.",
+                        en_hint: "File upload progress bar, loading spinner, specific inline error message, or checkout step indicator.",
+                        model: "1. <b>مؤشرات المعالجة والرفع:</b> ظهور شريط تقدم بنسبة مئوية (مثل «جاري رفع الملف 65%...») عند إرسال واجب على منصة تعليمية.<br>2. <b>رسائل أخطاء الإدخال المحددة:</b> ظهور رسالة واضحة أسفل حقل كلمة المرور تقول «يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل» بدل رسالة غامضة.",
+                        en_model: "1. <b>Processing indicators:</b> A progress bar ('Uploading 65%...') when submitting an assignment.<br>2. <b>Specific input error messages:</b> Highlighting the exact field with 'Password must be at least 8 characters' instead of a vague alert."
+                    },
+                    {
+                        source: "واجب منزلي 8 - تشخيص حالة: انخفاض CVR رغم زيادة الإعلانات (ص 85)",
+                        q: "أنفق متجر ميزانية كبيرة على الإعلانات فتضاعفت مشاهدات الصفحة (PV)، لكن المبيعات (CVR) لم تتحسن. ما الخطأ الذي وقع فيه المتجر، وكيف يستخدم طرق الدرس 4-3 لحله؟",
+                        en_q: "A store spent heavily on ads, doubling PV, yet sales (CVR) didn't improve. What mistake did they make, and how can Lesson 4-3 methods solve it?",
+                        hint: "ركزوا على جلب الزيارات دون تقييم تجربة الاستخدام وأسباب عدم الشراء.",
+                        en_hint: "They drove traffic without evaluating usability or why visitors weren't buying.",
+                        model: "• <b>الخطأ:</b> اعتمد المتجر على زيادة الوصول (PV) دون التحقق مما إذا كان تصميم الموقع وسير الشراء يعملان بسلاسة للمستخدمين.<br>• <b>الحل بطرق الدرس 4-3:</b> فحص مؤشرات إضافية (مثل معدل الارتداد والصفحة التي يغادر عندها الزوار)، ثم تنفيذ <b>اختبار قابلية استخدام</b> و<b>تقييم إرشادي</b> لصفحة المنتج والدفع لكشف العوائق وإصلاحها، ثم قياس تحسن CVR.",
+                        en_model: "• <b>Mistake:</b> Focusing only on traffic (PV) without evaluating whether the site experience supports checkout.<br>• <b>Solution:</b> Check drop-off/bounce metrics, run <b>usability testing</b> and a <b>heuristic evaluation</b> on product/checkout pages to fix barriers, then track CVR improvement."
+                    },
+                    {
+                        source: "واجب منزلي 9 - الفرق بين المقابلات واختبار قابلية الاستخدام (ص 82)",
+                        q: "ما الفرق بين «اختبار قابلية الاستخدام» و«المقابلات»؟ ولماذا قد يفيد استخدام الاثنين معاً في التقييم النوعي؟",
+                        en_q: "What is the difference between 'Usability Testing' and 'Interviews,' and why is using both together helpful in qualitative evaluation?",
+                        hint: "المراقبة الفعلية لما يفعله المستخدم مقابل الاستماع لما يقوله المستخدم.",
+                        en_hint: "Observing what users actually do vs. listening to what users say.",
+                        model: "• <b>اختبار قابلية الاستخدام:</b> يراقب <b>ما يفعله المستخدم فعلياً</b> أثناء تنفيذ المهام على الموقع فيكشف الصعوبات الحقيقية التي قد ينسى المستخدم ذكرها.<br>• <b>المقابلات:</b> تستمع إلى <b>ما يقوله المستخدم</b> عن انطباعاته واحتياجاته ومشاعر استيائه.<br>• <b>فائدة الجمع بينهما:</b> المراقبة تكشف أين تعثر المستخدم، والمقابلة تشرح شعوره وتوقعاته ولماذا اختار ذلك المسار.",
+                        en_model: "• <b>Usability Testing:</b> Observes <b>what users actually do</b>, revealing real friction they might forget to mention.<br>• <b>Interviews:</b> Listen to <b>what users say</b> about their needs, expectations, and frustrations.<br>• <b>Combined value:</b> Observation shows where users struggle, and interviews explain their expectations and feelings."
+                    },
+                    {
+                        source: "واجب منزلي 10 - دور المراجعة الإرشادية قبل اختبار المستخدمين (ص 83)",
+                        q: "لماذا يفضل كثير من فرق التصميم إجراء «التقييم الإرشادي» بواسطة خبراء إلى جانب اختبار قابلية الاستخدام؟",
+                        en_q: "Why do many design teams conduct expert 'Heuristic Evaluation' alongside usability testing?",
+                        hint: "الخبراء يكتشفون مشكلات الواجهة الواضحة بسرعة وفق قواعد عملية (الاتساق، منع الأخطاء، وضوح الحالة).",
+                        en_hint: "Experts quickly catch obvious UI flaws using practical rules (consistency, error prevention, system status).",
+                        model: "لأن <b>التقييم الإرشادي</b> يتيح للخبراء اكتشاف مشكلات الواجهة الواضحة (مثل عدم الاتساق أو غياب رسائل الخطأ أو ضعف منع الأخطاء) بسرعة وكفاءة استناداً إلى قواعد عملية، بينما يكشف <b>اختبار قابلية الاستخدام</b> المشكلات الواقعية التي يواجهها المستخدمون الفعليون؛ فيكمل كل منهما الآخر.",
+                        en_model: "<b>Heuristic Evaluation</b> lets experts rapidly catch clear UI issues (inconsistency, poor error prevention, missing status cues) using practical rules, while <b>usability testing</b> uncovers real-world user struggles—making them complementary."
+                    },
+                    {
+                        source: "واجب منزلي 11 - صياغة توصية تحسين مدعومة بالأدلة (ص 81 و 85)",
+                        q: "تخيّل أنك تقترح على مدير مدرسة تحسين صفحة «تقديم الشكاوى والمقترحات». اكتب توصية قصيرة مدعومة بدليل كمي ودليل نوعي.",
+                        en_q: "Imagine proposing an improvement to a school's 'Feedback & Complaints' page. Write a short recommendation backed by both one quantitative and one qualitative piece of evidence.",
+                        hint: "اذكر رقماً (مثل CVR منخفض أو ارتداد مرتفع) + ملاحظة من اختبار قابلية استخدام أو تقييم إرشادي + التعديل المقترح.",
+                        en_hint: "Cite a metric (e.g., low CVR / high bounce rate) + a usability/heuristic finding + the proposed fix.",
+                        model: "• <b>الدليل الكمي:</b> أظهرت تحليلات الويب أن 500 ولي أمر فتحوا الصفحة (PV مرتفع) لكن 10 فقط أرسلوا النموذج (CVR = 2%).<br>• <b>الدليل النوعي:</b> كشف اختبار قابلية الاستخدام والتقييم الإرشادي أن النموذج طويل جداً ولا يظهر رسالة تأكيد بعد الإرسال (غياب وضوح حالة النظام).<br>• <b>التوصية:</b> تقليص الحقول إلى 3 حقول أساسية وإضافة رسالة «تم استلام رسالتك بنجاح» فوراً بعد الإرسال.",
+                        en_model: "• <b>Quantitative Evidence:</b> Analytics showed 500 views but only 10 submissions (CVR = 2%).<br>• <b>Qualitative Evidence:</b> Usability testing and heuristic review revealed an overly long form and no confirmation message (poor system status visibility).<br>• <b>Recommendation:</b> Reduce the form to 3 essential fields and display a clear confirmation message upon submission."
+                    },
+                    {
+                        source: "واجب منزلي 12 - سيناريو تطبيق اختبار A/B (ص 82)",
+                        q: "يريد موقع مكتبة مدرسية معرفة هل وضع مربع البحث في أعلى المنتصف أم في الشريط الجانبي يجذب استخداماً أكبر. صِف كيف يستخدم اختبار A/B مع مؤشر كمي مناسب.",
+                        en_q: "A school library site wants to know if placing the search box top-center vs. in the sidebar drives more usage. Describe how to use A/B testing with a suitable metric.",
+                        hint: "نسخة A (أعلى المنتصف) مقابل نسخة B (الشريط الجانبي) + قياس نسبة من أجرى عملية بحث (CVR).",
+                        en_hint: "Variant A (top-center) vs. Variant B (sidebar) + measuring search completion rate (CVR).",
+                        model: "يُعد الفريق نسختين: <b>النسخة A</b> بمربع بحث في أعلى المنتصف، و<b>النسخة B</b> بمربع بحث في الشريط الجانبي، ثم يقارن بينهما في <b>اختبار A/B</b> باستخدام مقياس كمي واضح هو <b>نسبة الجلسات التي استخدمت البحث بنجاح (معدل التحويل للبحث)</b> لمعرفة أيهما أكثر فعالية.",
+                        en_model: "The team builds <b>Variant A</b> (top-center search) and <b>Variant B</b> (sidebar search) and runs an <b>A/B test</b> measuring a clear quantitative metric—such as the <b>percentage of sessions completing a search</b>—to see which performs better."
+                    },
+                    {
+                        source: "واجب منزلي 13 - مقارنة الوقت المستغرق مع معدل الارتداد (ص 82 - 83)",
+                        q: "في جدول الدرس (ص 82)، ذُكر «الوقت المستغرق» بجانب PV ضمن تحليلات الويب. كيف يساعدك الجمع بين «الوقت المستغرق» و«معدل الارتداد» على تقييم صفحة مقال تعليمي؟",
+                        en_q: "The lesson table (p. 82) mentions 'time spent' alongside PV in web analytics. How does combining 'time spent' with 'bounce rate' help evaluate an educational article page?",
+                        hint: "إذا كان الارتداد مرتفعاً لكن الوقت المستغرق 5 دقائق فالقارئ قرأ المقال؛ أما إذا كان 5 ثوانٍ فقد غادر سريعاً!",
+                        en_hint: "High bounce rate + 5 minutes spent means they read the article; 5 seconds spent signals immediate abandonment!",
+                        model: "إذا كان <b>معدل الارتداد مرتفعاً</b> ولكن <b>الوقت المستغرق طويلاً</b> (مثلاً 5 دقائق)، فهذا يرجّح أن الطالب قرأ المقال التعليمي واستفاد منه ثم أغلق الصفحة. أما إذا كان معدل الارتداد مرتفعاً مع <b>وقت مستغرق قصير جداً</b> (ثوانٍ معدودة)، فهذا يشير إلى ضعف التفاعل أو عدم ملاءمة المحتوى ويستدعي تحقيقاً نوعياً.",
+                        en_model: "A <b>high bounce rate</b> paired with <b>long time spent</b> (e.g., 5 minutes) suggests students read the full article before leaving; a high bounce rate with <b>only a few seconds spent</b> signals poor engagement or mismatch, prompting qualitative investigation."
+                    },
+                    {
+                        source: "واجب منزلي 14 - لماذا لا يكفي رأي صاحب الموقع؟ (ص 85)",
+                        q: "في نشاط متجر الكتب (ص 85)، عُرض خياران: «الاعتماد على رأي صاحب المتجر» مقابل «استخدام الطرق الكمية والنوعية معاً». لماذا يُعد الاعتماد على رأي صاحب الموقع وحده مخاطرة؟",
+                        en_q: "In the bookstore activity (p. 85), two choices appear: 'Rely on the store owner's opinion' vs. 'Use quantitative and qualitative methods together.' Why is relying on the owner's opinion risky?",
+                        hint: "صاحب الموقع معتاد على موقعه وقد يتحيز لتصميمه ولا يرى الصعوبات التي يواجهها الزائر الجديد أو مستخدم الهاتف.",
+                        en_hint: "The owner is familiar with the site, may have personal bias, and misses difficulties faced by first-time or mobile visitors.",
+                        model: "لأن صاحب الموقع معتاد على هيكل موقعه وقد يتحيز لذوقه الشخصي، فلا يلاحظ الصعوبات التي يواجهها الزائر لأول مرة أو مستخدم الهاتف، كما لا يملك أرقاماً دقيقة عن حجم المشكلة. أما الطرق الكمية والنوعية معاً فتوفر أدلة موضوعية من المستخدمين الفعليين.",
+                        en_model: "Because the owner already knows how the site works and may be biased toward their own preferences, missing issues faced by first-time or mobile visitors. Combining quantitative and qualitative methods provides objective evidence from real users."
+                    },
+                    {
+                        source: "واجب منزلي 15 - تمهيد للدرس 4-4 (التحسين التكراري للمواقع)",
+                        q: "بعد أن تجمع أدلة التقييم الكمي والنوعي في الدرس 4-3 وتكتشف المشكلات وأسبابها، كيف تستفيد من هذه الأدلة في الخطوة التالية (عملية التحسين التكراري في الدرس 4-4)؟",
+                        en_q: "After gathering quantitative and qualitative evaluation evidence in Lesson 4-3 and identifying issues and causes, how do you use this evidence in the next step (iterative improvement in Lesson 4-4)?",
+                        hint: "نستخدم الأدلة لتخطيط تغيير محدد، وتنفيذه، ثم إعادة القياس والتحقق في دورات متكررة (مثل PDCA واختبار A/B).",
+                        en_hint: "Use the evidence to plan a targeted change, implement it, and re-measure results in iterative cycles (e.g., PDCA and A/B testing).",
+                        model: "تُستخدم أدلة التقييم الكمي والنوعي كنقطة انطلاق لتخطيط تحسين محدد وقابل للقياس: نحدد هدفاً رقمياً (مثل رفع CVR أو خفض معدل الارتداد)، ونصمم التعديل المناسب بناءً على الأسباب النوعية، ثم ننفذه ونختبره (مثل دورة <b>PDCA</b> و<b>اختبار A/B</b>) ونقيس النتائج مجدداً لتكرار التحسين باستمرار.",
+                        en_model: "Evaluation evidence serves as the baseline to plan a targeted, measurable change: set a numeric goal (e.g., raise CVR or lower bounce rate), design a fix based on qualitative causes, implement and test it (via <b>PDCA</b> and <b>A/B testing</b>), and re-measure iteratively."
+                    }
+                ]
+            }
+        };
+
+        let currentMode = 'session';
+        let currentSubTab = 'mcq';
+        let mcqViewMode = 'single';
+        let deferredGrading = true;
+        let state = {
+            session: { answers: new Array(15).fill(null), currentIdx: 0, submitted: false },
+            homework: { answers: new Array(15).fill(null), currentIdx: 0, submitted: false }
+        };
+
+        function safeGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+        function safeSet(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+        function getPrefix() { return 'cs_u4_l3_' + currentMode; }
+
+        function toggleGradingMode() {
+            deferredGrading = !deferredGrading;
+            const btn = document.getElementById('gradingModeBtn');
+            btn.innerText = deferredGrading ? '📝 وضع التصحيح: عند الإنهاء' : '⚡ وضع التصحيح: فوري';
+            displayQuestion();
+            renderAllMcqList();
+        }
+
+        function jumpToQuiz(m, sub) {
+            switchMode(m);
+            switchSubTab(sub);
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function switchMode(m) {
+            currentMode = m;
+            document.getElementById('modeBtnSession').className = m === 'session' ? 'mode-card-btn active-mode-session' : 'mode-card-btn';
+            document.getElementById('modeBtnHomework').className = m === 'homework' ? 'mode-card-btn active-mode-homework' : 'mode-card-btn';
+            const lbl = m === 'session' ? 'السيشن' : 'الواجب';
+            document.getElementById('tabMCQLabel').innerText = `🔘 الاختيار من متعدد (15 - ${lbl})`;
+            document.getElementById('tabEssayLabel').innerText = `✍️ الأسئلة المقالية (15 - ${lbl})`;
+            document.getElementById('currentModeBadge').innerText = m === 'session' ? '👨‍🏫 السيشن' : '🏠 الواجب';
+            document.getElementById('essayBannerTitle').innerText = `📝 الأسئلة المقالية والتحليلية لقسم ${lbl} (15 سؤالاً):`;
+            document.getElementById('resultsCard').style.display = 'none';
+            if (mcqViewMode === 'single') {
+                document.getElementById('quizCard').style.display = 'block';
+            }
+            loadScores();
+            displayQuestion();
+            renderAllMcqList();
+            renderEssayQuestions();
+        }
+
+        function switchSubTab(sub) {
+            currentSubTab = sub;
+            document.getElementById('tabMCQ').classList.toggle('active', sub === 'mcq');
+            document.getElementById('tabEssay').classList.toggle('active', sub === 'essay');
+            document.getElementById('mcqContainer').style.display = sub === 'mcq' ? 'block' : 'none';
+            document.getElementById('essayContainer').style.display = sub === 'essay' ? 'block' : 'none';
+            document.getElementById('mcqViewToggleGroup').style.display = sub === 'mcq' ? 'flex' : 'none';
+        }
+
+        function setMcqViewMode(vm) {
+            mcqViewMode = vm;
+            document.getElementById('viewSingleBtn').classList.toggle('active-view', vm === 'single');
+            document.getElementById('viewAllBtn').classList.toggle('active-view', vm === 'all');
+            document.getElementById('quizCard').style.display = vm === 'single' ? 'block' : 'none';
+            document.getElementById('allMcqListContainer').style.display = vm === 'all' ? 'block' : 'none';
+            document.getElementById('resultsCard').style.display = 'none';
+            if (vm === 'single') displayQuestion();
+            else renderAllMcqList();
+        }
+
+        function calculateScore() {
+            const qs = quizData[currentMode].mcq;
+            const ans = state[currentMode].answers;
+            const isSub = state[currentMode].submitted;
+            let s = 0, answered = 0;
+            qs.forEach((q, i) => {
+                if (ans[i] !== null) {
+                    answered++;
+                    if (ans[i] === q.correct) s++;
+                }
+            });
+            document.getElementById('score').innerText = (deferredGrading && !isSub) ? answered : s;
+            document.getElementById('progressBar').style.width = ((answered / qs.length) * 100) + '%';
+            return s;
+        }
+
+        function loadScores() {
+            const p = getPrefix();
+            document.getElementById('highScore').innerText = safeGet(p + '_high') || '0';
+            document.getElementById('firstScore').innerText = safeGet(p + '_first') !== null ? safeGet(p + '_first') : '--';
+            calculateScore();
+        }
+
+        function displayQuestion() {
+            const qs = quizData[currentMode].mcq;
+            const ans = state[currentMode].answers;
+            const idx = state[currentMode].currentIdx;
+            const isSub = state[currentMode].submitted;
+            const showFeedback = !deferredGrading || isSub;
+            const q = qs[idx];
+
+            document.getElementById('qCurrent').innerText = idx + 1;
+            document.getElementById('topicBadge').innerText = q.tag;
+            document.getElementById('questionTextAr').innerHTML = (idx + 1) + '. ' + q.ar_q;
+            document.getElementById('questionTextEn').innerHTML = 'Q' + (idx + 1) + ': ' + q.en_q;
+            calculateScore();
+
+            const box = document.getElementById('optionsContainer');
+            box.innerHTML = '';
+            const exp = document.getElementById('explanationText');
+            const st = document.getElementById('qStatusIndicator');
+            const prev = ans[idx];
+
+            if (prev === null) {
+                st.innerText = 'لم يُجب بعد';
+                exp.style.display = 'none';
+            } else if (!showFeedback) {
+                st.innerText = '📌 تم تسجيل اختيارك (يُصحح عند الإنهاء)';
+                exp.style.display = 'none';
+            } else {
+                const ok = prev === q.correct;
+                st.innerText = ok ? '✅ إجابة صحيحة' : '❌ إجابة غير صحيحة';
+                exp.style.display = 'block';
+                exp.style.borderRightColor = ok ? 'var(--success)' : 'var(--danger)';
+                exp.innerHTML = `<b>${ok ? '✅ أحسنت!' : '❌ الإجابة الصحيحة: (' + ['أ','ب','ج','د'][q.correct] + ') ' + q.options[q.correct].ar}</b><div style="margin-top:6px;">${q.exp_ar}</div><div class="exp-en" style="margin-top:6px;">${q.exp_en}</div>`;
+            }
+
+            q.options.forEach((opt, oi) => {
+                const b = document.createElement('button');
+                b.className = 'opt-btn';
+                b.innerHTML = `<div class="opt-ar">${['أ','ب','ج','د'][oi]}) ${opt.ar}</div><div class="opt-en">${['A','B','C','D'][oi]}) ${opt.en}</div>`;
+                if (prev !== null && showFeedback) {
+                    b.disabled = true;
+                    if (oi === q.correct) b.classList.add('correct');
+                    else if (oi === prev) b.classList.add('wrong');
+                } else {
+                    if (prev === oi && !showFeedback) {
+                        b.classList.add('selected-pending');
+                    }
+                    b.onclick = () => {
+                        state[currentMode].answers[idx] = oi;
+                        displayQuestion();
+                    };
+                }
+                box.appendChild(b);
+            });
+
+            document.getElementById('prevBtn').disabled = (idx === 0);
+            document.getElementById('nextBtn').innerText = (idx === qs.length - 1) ? 'إنهاء وتصحيح الاختبار 🏁' : 'السؤال التالي ⬅️';
+        }
+
+        function submitAndGradeQuiz() {
+            state[currentMode].submitted = true;
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('allMcqListContainer').style.display = 'none';
+            document.getElementById('resultsCard').style.display = 'block';
+            const s = calculateScore();
+            const p = getPrefix();
+            document.getElementById('finalScore').innerText = s;
+            if (safeGet(p + '_first') === null) safeSet(p + '_first', s);
+            if (s > parseInt(safeGet(p + '_high') || '0', 10)) safeSet(p + '_high', s);
+            loadScores();
+            renderMistakesReview();
+        }
+
+        function renderMistakesReview() {
+            const reviewBox = document.getElementById('mistakesReviewBox');
+            const qs = quizData[currentMode].mcq;
+            const ans = state[currentMode].answers;
+            let html = '<h3 style="color:var(--primary-light); margin-bottom:14px;">📋 المراجعة التفصيلية للإجابات وتصويب الأخطاء:</h3>';
+            qs.forEach((q, i) => {
+                const userAns = ans[i];
+                const isCorrect = userAns === q.correct;
+                const userText = userAns !== null ? `(${['أ','ب','ج','د'][userAns]}) ${q.options[userAns].ar}` : 'لم يُجب';
+                const correctText = `(${['أ','ب','ج','د'][q.correct]}) ${q.options[q.correct].ar}`;
+                html += `
+                <div style="border:2px solid ${isCorrect ? '#10b981' : '#ef4444'}; background:${isCorrect ? 'var(--success-soft)' : 'var(--danger-soft)'}; border-radius:14px; padding:14px; margin-bottom:12px;">
+                    <div style="font-weight:900; margin-bottom:6px;">س${i+1}: ${q.ar_q}</div>
+                    <div style="font-size:0.92rem; margin-bottom:4px;"><strong>إجابتك:</strong> ${userText} ${isCorrect ? '✅' : '❌'}</div>
+                    ${!isCorrect ? `<div style="font-size:0.92rem; color:#065f46; font-weight:800; margin-bottom:4px;"><strong>الإجابة الصحيحة:</strong> ${correctText}</div>` : ''}
+                    <div style="font-size:0.9rem; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(0,0,0,0.15);">${q.exp_ar}</div>
+                </div>`;
+            });
+            reviewBox.innerHTML = html;
+        }
+
+        function nextQuestion() {
+            const qs = quizData[currentMode].mcq;
+            if (state[currentMode].currentIdx < qs.length - 1) {
+                state[currentMode].currentIdx++;
+                displayQuestion();
+            } else {
+                submitAndGradeQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (state[currentMode].currentIdx > 0) {
+                state[currentMode].currentIdx--;
+                displayQuestion();
+            }
+        }
+
+        function selectAllViewOption(qi, oi) {
+            state[currentMode].answers[qi] = oi;
+            calculateScore();
+            renderAllMcqList();
+        }
+
+        function renderAllMcqList() {
+            const box = document.getElementById('allMcqListContainer');
+            const qs = quizData[currentMode].mcq;
+            const ans = state[currentMode].answers;
+            const isSub = state[currentMode].submitted;
+            const showFeedback = !deferredGrading || isSub;
+            box.innerHTML = '';
+
+            qs.forEach((q, qi) => {
+                const prev = ans[qi];
+                const ok = prev === q.correct;
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                let opts = '';
+                q.options.forEach((o, oi) => {
+                    let cls = 'opt-btn';
+                    if (prev !== null && showFeedback) {
+                        if (oi === q.correct) cls += ' correct';
+                        else if (oi === prev) cls += ' wrong';
+                    } else if (prev === oi && !showFeedback) {
+                        cls += ' selected-pending';
+                    }
+                    opts += `<button class="${cls}" ${(prev !== null && showFeedback) ? 'disabled' : ''} onclick="selectAllViewOption(${qi}, ${oi})"><div class="opt-ar">${['أ','ب','ج','د'][oi]}) ${o.ar}</div><div class="opt-en">${['A','B','C','D'][oi]}) ${o.en}</div></button>`;
+                });
+                let statusText = 'لم يُجب';
+                if (prev !== null) {
+                    statusText = showFeedback ? (ok ? '✅ صحيحة' : '❌ خاطئة') : '📌 تم الاختيار';
+                }
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-badge">${q.tag}</span>
+                        <span>${statusText}</span>
+                    </div>
+                    <div class="q-text-ar">${qi+1}. ${q.ar_q}</div>
+                    <div class="q-text-en">Q${qi+1}: ${q.en_q}</div>
+                    <div class="options-list">${opts}</div>
+                    ${(prev !== null && showFeedback) ? `<div class="explanation" style="display:block; border-right-color:${ok ? 'var(--success)' : 'var(--danger)'};"><div>${q.exp_ar}</div><div class="exp-en">${q.exp_en}</div></div>` : ''}
+                `;
+                box.appendChild(card);
+            });
+
+            const submitBar = document.createElement('div');
+            submitBar.style.textAlign = 'center';
+            submitBar.style.marginTop = '16px';
+            submitBar.innerHTML = `<button class="btn-restart" style="font-size:1.05rem; padding:12px 28px;" onclick="submitAndGradeQuiz()">✅ إنهاء وتصحيح الاختبار وعرض المراجعة الكاملة</button>`;
+            box.appendChild(submitBar);
+        }
+
+        function openIndexModal() {
+            const g = document.getElementById('gridIndexContainer');
+            const qs = quizData[currentMode].mcq;
+            const ans = state[currentMode].answers;
+            const showFeedback = !deferredGrading || state[currentMode].submitted;
+            g.innerHTML = '';
+            qs.forEach((q, i) => {
+                const d = document.createElement('div');
+                let cls = 'index-pill';
+                if (ans[i] !== null) {
+                    cls += showFeedback ? (ans[i] === q.correct ? ' solved-correct' : ' solved-wrong') : ' solved-pending';
+                }
+                d.className = cls;
+                d.innerText = i + 1;
+                d.onclick = () => {
+                    state[currentMode].currentIdx = i;
+                    setMcqViewMode('single');
+                    closeIndexModal();
+                };
+                g.appendChild(d);
+            });
+            document.getElementById('indexModal').style.display = 'flex';
+        }
+
+        function closeIndexModal() {
+            document.getElementById('indexModal').style.display = 'none';
+        }
+
+        function restartCurrentQuiz() {
+            state[currentMode].answers = new Array(15).fill(null);
+            state[currentMode].currentIdx = 0;
+            state[currentMode].submitted = false;
+            setMcqViewMode(mcqViewMode);
+            calculateScore();
+        }
+
+        function toggleEssayBox(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function renderEssayQuestions() {
+            const box = document.getElementById('essayList');
+            const list = quizData[currentMode].essay;
+            box.innerHTML = '';
+            list.forEach((it, i) => {
+                const d = document.createElement('div');
+                d.className = 'essay-item';
+                d.innerHTML = `
+                    <span class="essay-source">${it.source}</span>
+                    <div class="essay-q-text"><strong>س${i+1}:</strong> ${it.q}</div>
+                    <div class="q-text-en"><strong>Q${i+1}:</strong> ${it.en_q}</div>
+                    <textarea class="essay-textarea" placeholder="اكتب إجابتك وتحليلك الهندسي هنا..."></textarea>
+                    <div>
+                        <button class="btn-reveal-answer" onclick="toggleEssayBox('h_${i}')">💡 تلميح / Hint</button>
+                        <button class="btn-reveal-answer" onclick="toggleEssayBox('m_${i}')">👁️ الإجابة النموذجية / Model Answer</button>
+                    </div>
+                    <div class="hint-box" id="h_${i}">
+                        <div>💡 ${it.hint}</div>
+                        <div class="exp-en" style="margin-top:4px;">💡 ${it.en_hint}</div>
+                    </div>
+                    <div class="model-answer" id="m_${i}">
+                        <div>${it.model}</div>
+                        <hr style="margin:8px 0;opacity:0.3;">
+                        <div class="exp-en" style="color:inherit;">${it.en_model}</div>
+                    </div>
+                `;
+                box.appendChild(d);
+            });
+        }
+
+        function toggleAllEssays(show) {
+            quizData[currentMode].essay.forEach((_, i) => {
+                const m = document.getElementById('m_' + i);
+                if (m) m.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        window.onload = () => {
+            loadScores();
+            displayQuestion();
+            renderEssayQuestions();
+            updateAnalyticsLab();
+        };
+    </script>
+</body>
+</html>
